@@ -1,7 +1,7 @@
 <div align="left">
 
 <p align="center">
-  <img src="assets/readme-terminal.png" width="100%" alt="Windows Terminal window with PowerShell 7.7.1. Tabs: Overview, Projects, About, Interests, Contact. Prompt: PS C:\Users\3spress0> Get-Profile. Output lists focus areas, languages, interests and the GitHub link.">
+  <img src="assets/readme-terminal.svg" width="100%" alt="Windows Terminal window with PowerShell 7.7.1. Tabs: Overview, Projects, About, Interests, Contact. Prompt: PS C:\Users\3spress0> Get-Profile. Output lists focus areas, languages, interests and the GitHub link.">
 </p>
 
 <p>
@@ -15,7 +15,7 @@ This profile collects public projects related to network routing, browser privac
 </p>
 
 <p>
-An interactive version of this profile, with working tabs and a simulated PowerShell prompt, is available on the companion site (GitHub Pages). This README is plain HTML, so it shows the same content without JavaScript.
+The repository also includes an interactive companion page in `site/index.html`, with working tabs and a simulated PowerShell prompt. It can be published with GitHub Pages. This README shows the same profile content without JavaScript.
 </p>
 
 <h2>Projects</h2>
@@ -30,6 +30,7 @@ Every public repository is listed, including forks and archived projects. Sorted
     <tr><th align="left">Repository</th><th align="left">Description</th><th align="left">Language</th><th align="left">Updated</th></tr>
   </thead>
   <tbody>
+    <tr><td><a href="https://github.com/3spress0/3spress0">3spress0</a></td><td>GitHub profile repository with a Windows Terminal-style profile page.</td><td>HTML</td><td>2026-12-17</td></tr>
     <tr><td><a href="https://github.com/3spress0/ENRA">ENRA</a></td><td>ENRA (espress0&#x27;s Network Routing Architecture) - turn a Linux PC into a Wi-Fi access point or multi-segment router with a guided setup wizard. Built on hostapd, dnsmasq, systemd-networkd and nftables.</td><td>Shell</td><td>2026-12-16</td></tr>
     <tr><td><a href="https://github.com/3spress0/nus-server">nus-server</a></td><td>BLE Nordic UART Service (NUS) server for MicroPython Pico W and CPython</td><td>Python</td><td>2026-12-14</td></tr>
     <tr><td><a href="https://github.com/3spress0/espress0sExploitationFramework">espress0sExploitationFramework</a></td><td>EEF is a native Python security framework for security research, network assessment, module development, and authorized penetration testing.</td><td>Python</td><td>2026-12-14</td></tr>
