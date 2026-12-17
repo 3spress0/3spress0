@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3spress0 - Windows Terminal Profile</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg: #0C0C0C;
+    --title-bg: #2B2B2B;
+    --tab-inactive: #1E1E1E;
+    --tab-active: #0C0C0C;
+    --border: #3A3A3A;
+    --text: #CCCCCC;
+    --text-bright: #F3F3F3;
+    --text-muted: #9E9E9E;
+    --link: #4CC2FF;
+    --accent: #0078D4;
+  }
+  html, body { height:100%; background:#000; }
+  body {
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    background:#000;
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+  }
+  .window {
+    width:100%;
+    max-width:1100px;
+    height:min(760px, calc(100vh - 32px));
+    min-height:520px;
+    display:flex;
+    flex-direction:column;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,0.6);
+  }
+  .titlebar {
+    height:48px;
+    background:var(--title-bg);
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-shrink:0;
+    user-select:none;
+  }
+  .tabs {
+    display:flex;
+    align-items:flex-end;
+    gap:4px;
+    padding-left:10px;
+    height:100%;
+    flex:1 1 0;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    width:176px;
+    height:36px;
+    flex:0 1 176px;
+    min-width:96px;
+    padding:0 12px;
+    background:var(--tab-inactive);
+    color:var(--text-bright);
+    font-family:"Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+    font-size:13px;
+    border:none;
+    border-radius:8px 8px 0 0;
+    cursor:pointer;
+    text-align:left;
+  }
+  .tab:hover { background:#2A2A2A; }
+  .tab.active { background:var(--tab-active); }
+  .tab .icon { width:20px; height:20px; flex:0 0 20px; display:flex; align-items:center; }
+  .tab .icon img { width:20px; height:20px; display:block; }
+  .tab .label { flex:1; white-space:nowrap; overflow:hidden; }
+  .tab .close { color:var(--text-muted); font-size:14px; }
+  .window-controls { display:flex; align-items:flex-start; height:36px; flex:0 0 auto; }
+  .titlebar .window-controls { align-self:flex-start; }
+  .win-btn {
+    width:46px; height:36px; flex:0 0 46px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-bright); font-family:"Segoe UI", sans-serif; font-size:12px;
+  }
+  .win-btn:hover { background:rgba(255,255,255,0.1); }
+  .win-btn.close:hover { background:#E81123; }
+
+  .terminal {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:var(--bg);
+    overflow:hidden;
+  }
+  .output {
+    flex:1;
+    overflow-y:auto;
+    padding:10px 14px 14px;
+    font-size:15px;
+    line-height:1.55;
+  }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .panel h1, .panel h2 { color:var(--text-bright); font-size:17px; margin:10px 0 8px; font-weight:600; }
+  .panel p { margin:6px 0; max-width:72ch; }
+  .panel ul { margin:6px 0 6px 20px; }
+  .panel li { margin:3px 0; }
+  .panel a { color:var(--link); text-decoration:none; }
+  .panel a:hover { text-decoration:underline; }
+  .cmd-echo { color:var(--text-bright); margin:8px 0 4px; white-space:pre-wrap; word-break:break-word; }
+  .cmd-echo .prompt-label { color:var(--text); }
+  .muted { color:var(--text-muted); }
+  .repo-list { margin-top:8px; overflow-x:auto; white-space:pre; }
+  .ps-row { display:flex; white-space:pre; }
+  .ps-col { flex:0 0 auto; overflow:hidden; white-space:nowrap; }
+  .ps-desc { color:var(--text-muted); white-space:pre-wrap; padding-left:4ch; margin:0 0 10px; max-width:90ch; }
+  .ps-row a { color:var(--link); text-decoration:none; }
+  .ps-row a:hover { text-decoration:underline; }
+  .status { color:var(--text-muted); margin:8px 0; }
+
+  .prompt-bar { display:contents; }
+  .prompt-line {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    line-height:1.55;
+    margin-top:4px;
+  }
+  .prompt-label { color:var(--text-bright); white-space:nowrap; }
+  .prompt-input {
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--text-bright);
+    font-family:inherit;
+    font-size:15px;
+    caret-color:#fff;
+  }
+  .prompt-input::placeholder { color:#5A5A5A; }
+  .cmd-log { font-size:15px; line-height:1.55; }
+  .cmd-log:empty { display:none; }
+  .cmd-log .line { white-space:pre-wrap; word-break:break-word; }
+  .cmd-log .line.cmd { color:var(--text-bright); }
+  .cmd-log a { color:var(--link); }
+
+  @media (max-width: 640px) {
+    body { padding:0; align-items:stretch; }
+    .window { max-width:none; height:100vh; min-height:100vh; border-radius:0; border:none; }
+    .output { font-size:14px; padding:8px 10px 12px; }
+    .prompt-line, .prompt-input { font-size:14px; }
+    .tab { width:150px; flex-basis:150px; min-width:96px; }
+  }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="titlebar">
+    <div class="tabs" role="tablist" aria-label="Profile sections">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="overview">
+        <span class="icon"><img src="assets/powershell-icon.png" alt=""></span>
+        <span class="label">Overview</span><span class="close">x</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="projects">
+        <span class="icon"><img src="assets/powershell-icon.png" alt=""></span>
+        <span class="label">Projects</span><span class="close">x</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="about">
+        <span class="icon"><img src="assets/powershell-icon.png" alt=""></span>
+        <span class="label">About</span><span class="close">x</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="interests">
+        <span class="icon"><img src="assets/powershell-icon.png" alt=""></span>
+        <span class="label">Interests</span><span class="close">x</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="contact">
+        <span class="icon"><img src="assets/powershell-icon.png" alt=""></span>
+        <span class="label">Contact</span><span class="close">x</span>
+      </button>
+    </div>
+    <div class="window-controls" aria-hidden="true">
+      <div class="win-btn">-</div>
+      <div class="win-btn"><span style="border:1px solid #F3F3F3; width:10px; height:10px; display:block;"></span></div>
+      <div class="win-btn close">x</div>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="output" id="output">
+      <div class="panel active" id="panel-overview">
+        <p>PowerShell 7.7.1</p>
+        <p class="cmd-echo"><span class="prompt-label">PS C:\Users\3spress0&gt;</span> cat overview.txt</p>
+        <h1>espress0</h1>
+        <p>I build tools for networking, security research and systems automation. Most work is in Python, Shell and JavaScript.</p>
+        <p>This profile collects public projects related to network routing, browser privacy, embedded connectivity and security tooling. The Projects tab loads every public repository directly from the GitHub API.</p>
+        <p class="muted">Try the prompt below. Type help and press Enter.</p>
+      </div>
+
+      <div class="panel" id="panel-projects">
+        <p class="cmd-echo"><span class="prompt-label">PS C:\Users\3spress0&gt;</span> cat projects.txt</p>
+        <p>Public repositories for <a href="https://github.com/3spress0" target="_blank" rel="noopener">3spress0</a>, loaded live from the GitHub API. Forks and archived projects are included.</p>
+        <p class="status" id="repo-status">Loading repositories...</p>
+        <div class="repo-list" id="repo-list"></div>
+      </div>
+
+      <div class="panel" id="panel-about">
+        <p class="cmd-echo"><span class="prompt-label">PS C:\Users\3spress0&gt;</span> cat about.txt</p>
+        <h2>About</h2>
+        <p>I work on practical systems projects where networking, scripting and automation meet. Recent work includes a Linux based routing setup, a Firefox extension for fingerprinting resistance, and tooling for security research and WARP proxying. I also maintain small utilities for embedded serial connectivity over Bluetooth.</p>
+        <p>Notable areas in public repositories include ENRA for network routing, fingerprint-damper for browser privacy, espress0sExploitationFramework for security research, espress0s-warp-proxy for WARP proxying, nus-server and nus-client for NUS protocol work, and TI-84-sim for calculator simulation.</p>
+      </div>
+
+      <div class="panel" id="panel-interests">
+        <p class="cmd-echo"><span class="prompt-label">PS C:\Users\3spress0&gt;</span> cat interests.txt</p>
+        <h2>Interests</h2>
+        <ul>
+          <li>Cybersecurity</li>
+          <li>Networking</li>
+          <li>Systems engineering</li>
+          <li>Programming</li>
+          <li>Automation</li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-contact">
+        <p class="cmd-echo"><span class="prompt-label">PS C:\Users\3spress0&gt;</span> cat contact.txt</p>
+        <h2>Contact</h2>
+        <ul>
+          <li>GitHub: <a href="https://github.com/3spress0" target="_blank" rel="noopener">https://github.com/3spress0</a></li>
+          <li>Web: <a href="https://idi-official.pages.dev/members/3spress0/" target="_blank" rel="noopener">https://idi-official.pages.dev/members/3spress0/</a></li>
+        </ul>
+      </div>
+
+      <div class="cmd-log" id="cmd-log" aria-live="polite"></div>
+      <form class="prompt-line" id="prompt-form">
+        <span class="prompt-label">PS C:\Users\3spress0&gt;</span>
+        <input class="prompt-input" id="prompt-input" type="text" autocomplete="off" spellcheck="false" aria-label="PowerShell prompt">
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const USERNAME = "3spress0";
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
+const repoList = document.getElementById("repo-list");
+const repoStatus = document.getElementById("repo-status");
+const cmdLog = document.getElementById("cmd-log");
+const promptForm = document.getElementById("prompt-form");
+const promptInput = document.getElementById("prompt-input");
+let reposCache = null;
+let history = [];
+let historyIndex = -1;
+
+function activateTab(name) {
+  tabs.forEach(function(t) {
+    const active = t.dataset.tab === name;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  panels.forEach(function(p) {
+    p.classList.toggle("active", p.id === "panel-" + name);
+  });
+  if (name === "projects" && !reposCache) {
+    loadRepos();
+  }
+  document.getElementById("output").scrollTop = 0;
+}
+
+tabs.forEach(function(t) {
+  t.addEventListener("click", function() { activateTab(t.dataset.tab); });
+});
+
+async function fetchAllRepos() {
+  const all = [];
+  let page = 1;
+  while (true) {
+    const res = await fetch("https://api.github.com/users/" + USERNAME + "/repos?per_page=100&page=" + page, {
+      headers: { "Accept": "application/vnd.github+json" }
+    });
+    if (!res.ok) {
+      throw new Error("GitHub API returned " + res.status);
+    }
+    const data = await res.json();
+    if (!Array.isArray(data) || data.length === 0) break;
+    all.push.apply(all, data);
+    if (data.length < 100) break;
+    page += 1;
+  }
+  const pub = all.filter(function(r) { return !r.private; });
+  pub.sort(function(a, b) { return (b.updated_at || "").localeCompare(a.updated_at || ""); });
+  return pub;
+}
+
+function psRow(parent, cols) {
+  const row = document.createElement("div");
+  row.className = "ps-row";
+  cols.forEach(function(c) {
+    const span = document.createElement("span");
+    span.className = "ps-col";
+    span.style.width = c.w + "ch";
+    if (c.node) { span.appendChild(c.node); } else { span.textContent = c.text; }
+    row.appendChild(span);
+  });
+  parent.appendChild(row);
+}
+
+function renderRepos(repos) {
+  repoList.innerHTML = "";
+  if (!repos.length) {
+    repoStatus.textContent = "No public repositories found.";
+    return;
+  }
+  repoStatus.textContent = repos.length + (repos.length === 1 ? " public repository." : " public repositories.") + " Sorted by last updated.";
+  psRow(repoList, [{ w: 36, text: "Name" }, { w: 16, text: "Language" }, { w: 12, text: "Updated" }]);
+  psRow(repoList, [{ w: 36, text: "----" }, { w: 16, text: "--------" }, { w: 12, text: "-------" }]);
+  repos.forEach(function(r) {
+    const link = document.createElement("a");
+    link.href = r.html_url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = r.name + (r.fork ? " (fork)" : "") + (r.archived ? " (archived)" : "");
+    psRow(repoList, [
+      { w: 36, node: link },
+      { w: 16, text: r.language || "Unknown" },
+      { w: 12, text: (r.updated_at || "").slice(0, 10) || "Unknown" }
+    ]);
+    const desc = document.createElement("div");
+    desc.className = "ps-desc";
+    desc.textContent = r.description || "No description provided.";
+    repoList.appendChild(desc);
+  });
+}
+
+async function loadRepos() {
+  repoStatus.textContent = "Loading repositories...";
+  try {
+    reposCache = await fetchAllRepos();
+    renderRepos(reposCache);
+  } catch (err) {
+    repoStatus.textContent = "Could not load repositories from the GitHub API. Check your connection and try the Projects tab again.";
+  }
+}
+
+function logLine(text, isCmd) {
+  const div = document.createElement("div");
+  div.className = "line" + (isCmd ? " cmd" : "");
+  div.textContent = text;
+  cmdLog.appendChild(div);
+  cmdLog.scrollTop = cmdLog.scrollHeight;
+}
+
+function logHtml(html) {
+  const div = document.createElement("div");
+  div.className = "line";
+  div.innerHTML = html;
+  cmdLog.appendChild(div);
+  cmdLog.scrollTop = cmdLog.scrollHeight;
+}
+
+function runCommand(raw) {
+  const cmd = raw.trim().toLowerCase();
+  logLine("PS C:\\Users\\3spress0> " + raw.trim(), true);
+  if (!cmd) return;
+  const section = cmd.replace(/^cat\s+/, "").replace(/\.txt$/, "");
+  if (cmd === "help") {
+    logLine("Available commands:");
+    logLine("  cat overview.txt, cat projects.txt, cat about.txt, cat interests.txt, cat contact.txt");
+    logLine("  overview, projects, about, interests, contact - same as the cat commands");
+    logLine("  repos - list repositories in the Projects tab");
+    logLine("  github - open GitHub profile");
+    logLine("  clear - clear this log");
+    logLine("  whoami - show current user");
+  } else if (["overview", "projects", "about", "interests", "contact"].indexOf(section) !== -1) {
+    activateTab(section);
+  } else if (cmd === "repos") {
+    activateTab("projects");
+  } else if (cmd === "github") {
+    logHtml('Opening <a href="https://github.com/3spress0" target="_blank" rel="noopener">https://github.com/3spress0</a>');
+    window.open("https://github.com/3spress0", "_blank", "noopener");
+  } else if (cmd === "clear") {
+    cmdLog.innerHTML = "";
+  } else if (cmd === "whoami") {
+    logLine("3spress0");
+  } else if (cmd === "exit") {
+    logLine("There is nowhere to exit to. This is a web page.");
+  } else {
+    logLine("Command not recognized: " + raw.trim() + ". Type help for available commands.");
+  }
+}
+
+promptForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const value = promptInput.value;
+  if (value.trim()) {
+    history.push(value);
+    historyIndex = history.length;
+  }
+  runCommand(value);
+  promptInput.value = "";
+});
+
+promptInput.addEventListener("keydown", function(e) {
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    if (history.length && historyIndex > 0) {
+      historyIndex -= 1;
+      promptInput.value = history[historyIndex];
+    }
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    if (historyIndex < history.length - 1) {
+      historyIndex += 1;
+      promptInput.value = history[historyIndex];
+    } else {
+      historyIndex = history.length;
+      promptInput.value = "";
+    }
+  }
+});
+</script>
+</body>
+</html>
