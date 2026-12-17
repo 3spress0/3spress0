@@ -6,25 +6,25 @@
   <meta name="color-scheme" content="dark">
   <title>3spress0 | Windows Terminal</title>
   <style>
-    body { margin: 0; background: #0e1117; color: #eef3fb; font: 16px system-ui, sans-serif; }
+    body { margin: 0; background: #181818; color: #CCCCCC; font: 16px system-ui, sans-serif; }
     main { padding: clamp(8px, 3vw, 36px); }
     #terminal { max-width: 1040px; margin: auto; overflow-x: auto; }
     #terminal svg, #terminal img { display: block; width: 100%; height: auto; }
-    a { color: #8ed4ff; }
+    a { color: #61D6D6; }
     .mobile-terminal { display: none; }
     @media (max-width: 680px) {
       #terminal svg.interactive { display: none; }
-      .mobile-terminal { display: block; background: #161a23; border: 1px solid #333c4b;
+      .mobile-terminal { display: block; background: #0C0C0C; border: 1px solid #313131;
         border-radius: 12px; overflow: hidden; font-family: Cascadia Mono, Consolas, monospace; }
-      .mobile-terminal nav { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem; background: #242a35; }
+      .mobile-terminal nav { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem; background: #202020; }
       .mobile-terminal nav a { padding: .65rem .5rem; border-radius: 5px; font-size: .82rem; text-decoration: none; }
       #terminal .powershell-icon { display: inline-block; vertical-align: middle; width: 18px; height: auto; margin-right: .4rem; }
-      .mobile-terminal nav a[aria-current="page"] { background: #161a23; box-shadow: inset 0 -2px #8ed4ff; }
+      .mobile-terminal nav a[aria-current="page"] { background: #0C0C0C; box-shadow: inset 0 -2px #61D6D6; }
       .mobile-body { padding: 1rem; overflow-wrap: anywhere; }
       .mobile-body p { margin: .55rem 0; line-height: 1.5; }
       .mobile-body h1 { margin: .7rem 0; line-height: 1.15; font-size: 1.75rem; }
-      .mobile-body .prompt { color: #8ed4ff; font-size: .87rem; }
-      .mobile-body article { padding: .8rem 0; border-top: 1px solid #333c4b; }
+      .mobile-body .prompt { color: #F9F1A5; font-size: .87rem; }
+      .mobile-body article { padding: .8rem 0; border-top: 1px solid #313131; }
       .mobile-body small { display: block; color: #aab4c3; margin-top: .35rem; }
     }
   </style>
@@ -97,14 +97,18 @@
           a.target = '_blank';
           a.rel = 'noopener';
         }
-        add(fragment, 'p', lines.shift(), 'prompt');
+        const prompt = lines.shift();
         if (key === 'overview') {
-          add(fragment, 'h1', lines[0]);
-          add(fragment, 'p', lines[1]);
-          add(fragment, 'p', lines[2] + ': ' + lines[3]);
-          add(fragment, 'p', lines[4] + ': ' + lines[5]);
+          add(fragment, 'p', lines.shift());
+          add(fragment, 'p', prompt, 'prompt');
+          for (const line of lines) add(fragment, 'p', line);
+        } else {
+          add(fragment, 'p', prompt, 'prompt');
+        }
+        if (key === 'overview') {
+          // The startup banner and profile fields were handled above.
         } else if (key === 'projects') {
-          add(fragment, 'h1', lines[0]);
+          add(fragment, 'p', 'Public repositories');
           for (const repo of section.querySelectorAll('.repo')) {
             const row = document.createElement('article');
             const [, meta, ...description] = [...repo.querySelectorAll('text')].map(t => t.textContent);
@@ -113,7 +117,7 @@
             if (description.length) add(row, 'p', description.join(' '));
             fragment.append(row);
           }
-          if (!fragment.querySelector('article') && lines[2]) add(fragment, 'p', lines[2]);
+          if (!fragment.querySelector('article') && lines[4]) add(fragment, 'p', lines[4]);
         } else if (key === 'about') {
           add(fragment, 'h1', lines[0]);
           add(fragment, 'p', lines[1]);
@@ -144,10 +148,7 @@
           const active = tab.dataset.tab === key;
           if (active) tab.setAttribute('aria-current', 'page');
           else tab.removeAttribute('aria-current');
-          if (tab.namespaceURI === svg.namespaceURI) {
-            tab.querySelector('.tab-bg').setAttribute('fill', 'transparent');
-            tab.querySelector('.tab-indicator').setAttribute('opacity', '0');
-          }
+          if (tab.namespaceURI === svg.namespaceURI) tab.querySelector('.tab-bg').setAttribute('fill', 'transparent');
         }
         const height = bodyTop + Number(sections.get(key).dataset.height);
         svg.setAttribute('height', height);

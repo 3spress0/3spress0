@@ -82,6 +82,13 @@ class ProfileGeneratorTests(unittest.TestCase):
         svg = update_profile.render_svg([self.make_repo("private-demo", private=True)])
         self.assertNotIn("private-demo", svg)
 
+    def test_native_terminal_prompt_and_colors(self):
+        svg = update_profile.render_svg([])
+        self.assertIn("PowerShell 7.7.1", svg)
+        self.assertIn("#0C0C0C", svg)
+        self.assertIn('#F9F1A5">Get-Content</tspan>', svg)
+        self.assertIn(update_profile.esc(update_profile.PROMPT), svg)
+
     def test_generated_svg_is_well_formed_and_escapes_text(self):
         svg = update_profile.render_svg([
             self.make_repo("safe-name", description="Research on <systems> & networking.")

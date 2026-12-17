@@ -18,12 +18,15 @@ SVG_PATH = os.path.join(ROOT, "assets", "profile.svg")
 POWERSHELL_ICON_PATH = os.path.join(ROOT, "assets", "powershell-fluent.svg")
 API_URL = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated"
 WIDTH = 1040
-LEFT = 42
+LEFT = 26
 RIGHT = WIDTH - LEFT
-BLUE = "#8ed4ff"
-TEXT = "#eef3fb"
-MUTED = "#aab4c3"
-BORDER = "#333c4b"
+# Windows Terminal's stock Campbell color scheme.
+BLUE = "#61D6D6"
+TEXT = "#CCCCCC"
+MUTED = "#A6A6A6"
+BORDER = "#313131"
+PROMPT = r"PS C:\Users\3spress0>"
+COMMAND = "#F9F1A5"
 
 
 def esc(value):
@@ -62,7 +65,7 @@ def fetch_repos():
 
 
 def text(x, y, value, size=20, color=MUTED, weight="400", extra=""):
-    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+    return (f'<text xml:space="preserve" x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
             f'fill="{color}" {extra}>{esc(value)}</text>')
 
 
@@ -74,11 +77,13 @@ def line(y):
     return f'<path d="M{LEFT} {y}H{RIGHT}" stroke="{BORDER}"/>'
 
 
-def label(y, command):
-    return text(LEFT, y, command, 18, BLUE, "600")
+def label(y, command, argument=""):
+    return (f'<text x="{LEFT}" y="{y}" font-size="19" fill="{TEXT}" xml:space="preserve">'
+            f'{esc(PROMPT)} <tspan fill="{COMMAND}">{esc(command)}</tspan>'
+            f'<tspan fill="{MUTED}"> {esc(argument)}</tspan></text>')
 
 
-def wrap_description(value, max_chars=77):
+def wrap_description(value, max_chars=83):
     value = " ".join(str(value or "").split())
     return textwrap.wrap(value, width=max_chars, break_long_words=True, break_on_hyphens=False)
 
@@ -92,16 +97,15 @@ def render_repo(repo, y):
     meta = "  /  ".join([language, *flags, date])
     title = name if len(name) <= 48 else name[:45] + "..."
     lines = wrap_description(repo.get("description"))
-    height = 54 + 24 * len(lines)
+    height = 39 + 23 * len(lines)
     return [
         f'<a class="repo" href="{esc(url)}" target="_blank" rel="noopener">',
         f'<title>{esc(name)}</title>',
         f'<rect class="row-bg" x="{LEFT - 12}" y="{y - 24}" width="{RIGHT - LEFT + 24}" height="{height - 5}" rx="7" fill="transparent"/>',
-        text(LEFT, y, title, 22, BLUE, "600"),
-        text(RIGHT, y, meta, 16, MUTED, extra='text-anchor="end"'),
-        *(text(LEFT, y + 28 + i * 24, l, 18, TEXT) for i, l in enumerate(lines)),
+        text(LEFT, y, title, 19, TEXT),
+        text(RIGHT, y, meta, 17, MUTED, extra='text-anchor="end"'),
+        *(text(LEFT + 23, y + 23 + i * 23, l, 18, MUTED) for i, l in enumerate(lines)),
         '</a>',
-        line(y + height - 31),
     ], height
 
 
@@ -122,50 +126,49 @@ def render_svg(repos):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="100" viewBox="0 0 {WIDTH} 100" role="img" aria-labelledby="profile-title profile-desc">',
         '<title id="profile-title">3spress0 | Windows Terminal</title>',
         '<desc id="profile-desc">A terminal-style developer profile with public repositories, background, interests and links.</desc>',
-        '<style>.interactive a:focus-visible { outline: none } .interactive .repo:hover .row-bg, .interactive .repo:focus-visible .row-bg { fill: #202633 } .interactive .tab:hover .tab-bg, .interactive .tab:focus-visible .tab-bg { fill: #333a47 } .interactive a:focus-visible rect { stroke: #8ed4ff; stroke-width: 2 } .interactive .tab[aria-current="page"] .tab-bg { fill: #161a23 } .interactive .tab[aria-current="page"] .tab-indicator { opacity: 1 } .interactive .contact:hover text, .interactive .contact:focus-visible text { text-decoration: underline }</style>',
-        '<rect width="100%" height="100%" rx="14" fill="#161a23"/>',
-        '<rect width="100%" height="64" rx="14" fill="#242a35"/>',
-        '<path d="M0 50h1040v14H0z" fill="#242a35"/>',
+        '<style>.interactive a:focus-visible { outline: none } .interactive .repo:hover .row-bg, .interactive .repo:focus-visible .row-bg { fill: #262626 } .interactive .tab:hover .tab-bg, .interactive .tab:focus-visible .tab-bg { fill: #333333 } .interactive a:focus-visible rect { stroke: #61D6D6; stroke-width: 2 } .interactive .tab[aria-current="page"] .tab-bg { fill: #0C0C0C } .interactive .contact:hover text, .interactive .contact:focus-visible text { text-decoration: underline }</style>',
+        '<rect width="100%" height="100%" rx="9" fill="#0C0C0C"/>',
+        '<rect width="100%" height="54" rx="9" fill="#202020"/>',
+        '<path d="M0 45h1040v9H0z" fill="#202020"/>',
         '<g font-family="Cascadia Mono, Consolas, monospace">',
     ]
-    for i, title in enumerate(("Overview", "Projects", "About", "Interests", "Contact")):
-        x = 14 + i * 146
-        key = title.lower()
-        fill = "#161a23" if i == 0 else "transparent"
-        tab_icon = (f'<image aria-hidden="true" x="{x + 13}" y="29" width="23" height="16" href="{icon_uri}"/>' if i == 0 else "")
+    for i, key in enumerate(("overview", "projects", "about", "interests", "contact")):
+        title = "PowerShell" if i == 0 else key.title()
+        x = 10 + i * 145
+        fill = "#0C0C0C" if i == 0 else "transparent"
         out.extend([
             f'<a class="tab" data-tab="{key}" href="#{key}" aria-label="{title}">',
-            f'<rect class="tab-bg" x="{x}" y="14" width="140" height="49" rx="7" fill="{fill}"/>',
-            f'<path class="tab-indicator" d="M{x + 13} 61h114" stroke="{BLUE}" stroke-width="2" opacity="{1 if i == 0 else 0}"/>',
-            tab_icon,
-            text(x + (43 if i == 0 else 17), 43, title, 17, TEXT, "600", 'font-family="Segoe UI, Arial, sans-serif"'),
+            f'<path class="tab-bg" d="M{x} 54V23q0-7 7-7h126q7 0 7 7v31z" fill="{fill}"/>',
+            f'<image aria-hidden="true" x="{x + 10}" y="28" width="22" height="14" href="{icon_uri}"/>',
+            text(x + 40, 40, title, 16, "#F2F2F2", extra='font-family="Segoe UI, Arial, sans-serif"'),
+            f'<path aria-hidden="true" d="M{x + 126} 31l7 7m0-7-7 7" stroke="#BCBCBC" fill="none"/>',
             '</a>',
         ])
     out += [
-        '<g aria-hidden="true" fill="none" stroke="#aab4c3" stroke-width="1.35">',
-        '<path d="M900 33h12m34-6h11v11h-11zm43 0 11 11m0-11-11 11"/>',
+        '<g aria-hidden="true" fill="none" stroke="#CCCCCC" stroke-width="1.15">',
+        '<path d="M758 29v12m-6-6h12m20-2 5 5 5-5"/>',
+        '<path d="M903 34h10m34-5h10v10h-10zm43 0 10 10m0-10-10 10"/>',
         '</g>',
-        f'<path d="M0 64h1040" stroke="{BORDER}"/>',
     ]
-    top = 96
-    out.extend(group("overview", top, 246, [
-        label(top + 14, r"PS C:\Users\3spress0> Get-Profile"),
-        text(LEFT, top + 81, "espress0", 51, TEXT, "700"),
-        text(LEFT, top + 119, "Networking, embedded connectivity and systems automation.", 22, TEXT),
-        text(LEFT, top + 168, "Projects", 18, MUTED),
-        text(LEFT + 137, top + 168, f"{len(repos):02d} repositories  /  {stars} stars", 18, TEXT),
-        text(LEFT, top + 200, "Languages", 18, MUTED),
-        text(LEFT + 137, top + 200, language_summary, 18, TEXT),
-        line(top + 224),
+    top = 78
+    out.extend(group("overview", top, 192, [
+        label(top + 43, "Get-Content", r".\profile.txt"),
+        text(LEFT, top + 12, "PowerShell 7.7.1", 19, TEXT, extra='data-startup="true"'),
+        text(LEFT, top + 82, "Name      : espress0", 19, TEXT),
+        text(LEFT, top + 105, "Focus     : Networking, embedded systems and automation", 19, TEXT),
+        text(LEFT, top + 128, f"Projects  : {len(repos)} repositories / {stars} stars", 19, TEXT),
+        text(LEFT, top + 151, f"Languages : {language_summary}", 19, TEXT),
     ]))
-    top += 246
-    y = top + 88
+    top += 192
+    y = top + 83
     project_parts = [
-        label(top + 14, "> Get-Projects"),
-        text(LEFT, top + 48, "Public repositories", 29, TEXT, "700"),
-        text(RIGHT, top + 46, "Most recently updated first", 16, MUTED, extra='text-anchor="end"'),
-        line(top + 56),
+        label(top + 12, "Get-Content", r".\projects.txt"),
+        text(LEFT, top + 48, "Name", 19, TEXT),
+        text(RIGHT, top + 48, "Language / Updated", 17, TEXT, extra='text-anchor="end"'),
+        text(LEFT, top + 69, "----", 19, TEXT),
+        text(RIGHT, top + 69, "------------------", 17, TEXT, extra='text-anchor="end"'),
     ]
+    y += 14
     for repo in repos:
         block, height = render_repo(repo, y)
         project_parts.extend(block)
@@ -176,8 +179,8 @@ def render_svg(repos):
     out.extend(group("projects", top, y - top + 18, project_parts))
     top = y + 18
     out.extend(group("about", top, 269, [
-        label(top + 14, "> Get-About"),
-        text(LEFT, top + 51, "What I build", 29, TEXT, "700"),
+        label(top + 14, "Get-Content", r".\about.txt"),
+        text(LEFT, top + 51, "What I build", 19, TEXT),
         text(LEFT, top + 86, "I build tools for Linux networks, small devices, and Windows desktops.", 20, TEXT),
         text(LEFT, top + 129, "ENRA", 18, BLUE, "600"),
         text(LEFT + 155, top + 129, "Turns a Linux PC into a segmented router or Wi-Fi access point.", 18, TEXT),
@@ -189,19 +192,19 @@ def render_svg(repos):
     ]))
     top += 269
     out.extend(group("interests", top, 103, [
-        label(top + 14, "> Get-Interests"),
+        label(top + 14, "Get-Content", r".\interests.txt"),
         text(LEFT, top + 48, "Networking  /  Cybersecurity  /  Systems engineering  /  Automation", 20, TEXT),
         line(top + 80),
     ]))
     top += 103
     out.extend(group("contact", top, 125, [
-        label(top + 14, "> Get-Contact"),
+        label(top + 14, "Get-Content", r".\contact.txt"),
         f'<a class="contact" href="https://github.com/{USERNAME}" target="_blank" rel="noopener">',
         text(LEFT, top + 48, "GitHub", 20, BLUE, "600"), '</a>',
         '<a class="contact" href="https://idi-official.pages.dev/members/3spress0/" target="_blank" rel="noopener">',
         text(LEFT + 141, top + 48, "International Duck portfolio", 20, BLUE, "600"), '</a>',
-        text(LEFT, top + 97, "PS >", 18, MUTED),
-        f'<rect x="{LEFT + 54}" y="{top + 82}" width="9" height="17" rx="1" fill="{BLUE}"/>',
+        text(LEFT, top + 97, PROMPT, 19, TEXT),
+        f'<rect x="{LEFT + 241}" y="{top + 83}" width="2" height="18" fill="#FFFFFF"/>',
     ]))
     height = top + 125
     out[1] = out[1].replace('height="100"', f'height="{height}"').replace(f'0 0 {WIDTH} 100"', f'0 0 {WIDTH} {height}"')
