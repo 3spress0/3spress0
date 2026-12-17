@@ -57,6 +57,21 @@ class ProfileGeneratorTests(unittest.TestCase):
         self.assertIn(f"<title>{name}</title>", svg)
         self.assertIn(name[:45] + "...", svg)
 
+    def test_tabs_target_sections_in_the_same_svg(self):
+        svg = ET.fromstring(update_profile.render_svg([self.make_repo("demo")]))
+        tabs = [el for el in svg.iter() if "data-tab" in el.attrib]
+        self.assertEqual([el.attrib["data-tab"] for el in tabs],
+                         ["overview", "projects", "about", "interests", "contact"])
+        for tab in tabs:
+            key = tab.attrib["data-tab"]
+            self.assertEqual(tab.attrib["href"], "#" + key)
+            section = next(el for el in svg.iter() if el.get("id") == key)
+            self.assertGreater(int(section.get("data-height")), 0)
+
+    def test_private_repositories_are_excluded(self):
+        svg = update_profile.render_svg([self.make_repo("private-demo", private=True)])
+        self.assertNotIn("private-demo", svg)
+
     def test_generated_svg_is_well_formed_and_escapes_text(self):
         svg = update_profile.render_svg([
             self.make_repo("safe-name", description="Research on <systems> & networking.")

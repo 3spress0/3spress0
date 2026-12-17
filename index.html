@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>3spress0 | Windows Terminal</title>
+  <style>
+    body { margin: 0; background: #0e1117; color: #eef3fb; font: 16px system-ui, sans-serif; }
+    main { padding: clamp(8px, 3vw, 36px); }
+    #terminal { max-width: 1040px; margin: auto; overflow-x: auto; }
+    #terminal svg, #terminal img { display: block; width: 100%; height: auto; }
+    a { color: #8ed4ff; }
+    .mobile-terminal { display: none; }
+    @media (max-width: 680px) {
+      #terminal svg.interactive { display: none; }
+      .mobile-terminal { display: block; background: #161a23; border: 1px solid #333c4b;
+        border-radius: 12px; overflow: hidden; font-family: Cascadia Mono, Consolas, monospace; }
+      .mobile-terminal nav { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem; background: #242a35; }
+      .mobile-terminal nav a { padding: .65rem .5rem; border-radius: 5px; font-size: .82rem; text-decoration: none; }
+      .mobile-terminal nav a[aria-current="page"] { background: #161a23; box-shadow: inset 0 -2px #8ed4ff; }
+      .mobile-body { padding: 1rem; overflow-wrap: anywhere; }
+      .mobile-body p { margin: .55rem 0; line-height: 1.5; }
+      .mobile-body h1 { margin: .7rem 0; line-height: 1.15; font-size: 1.75rem; }
+      .mobile-body .prompt { color: #8ed4ff; font-size: .87rem; }
+      .mobile-body article { padding: .8rem 0; border-top: 1px solid #333c4b; }
+      .mobile-body small { display: block; color: #aab4c3; margin-top: .35rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="terminal" aria-label="Windows Terminal profile">
+      <img src="./assets/profile.svg" alt="3spress0's profile, projects, and interests">
+      <noscript><p><a href="https://github.com/3spress0?tab=repositories">Browse repositories on GitHub</a></p></noscript>
+    </div>
+  </main>
+  <script type="module">
+    const terminal = document.querySelector('#terminal');
+    try {
+      const local = './assets/profile.svg';
+      const source = location.origin === 'https://3spress0.github.io'
+        ? 'https://raw.githubusercontent.com/3spress0/3spress0/main/assets/profile.svg'
+        : local;
+      const response = await fetch(source).catch(() => null);
+      const asset = response?.ok ? response : await fetch(local);
+      if (!asset.ok) throw new Error('Profile could not be loaded');
+      const svg = new DOMParser().parseFromString(await asset.text(), 'image/svg+xml').documentElement;
+      if (svg.localName !== 'svg') throw new Error('Invalid profile SVG');
+      const tabs = [...svg.querySelectorAll('[data-tab]')];
+      const sections = new Map([...svg.querySelectorAll('[data-top]')].map(section => [section.id, section]));
+      if (!tabs.length || tabs.some(tab => !sections.has(tab.dataset.tab))) throw new Error('Missing profile tabs');
+      const width = svg.viewBox.baseVal.width;
+      const bodyTop = Number(sections.get('overview').dataset.top);
+      svg.classList.add('interactive');
+      svg.setAttribute('role', 'group');
+
+      const mobile = document.createElement('div');
+      mobile.className = 'mobile-terminal';
+      const nav = document.createElement('nav');
+      nav.setAttribute('aria-label', 'Profile sections');
+      const body = document.createElement('section');
+      body.className = 'mobile-body';
+      const mobileTabs = tabs.map(tab => {
+        const link = document.createElement('a');
+        link.href = '#' + tab.dataset.tab;
+        link.dataset.tab = tab.dataset.tab;
+        link.textContent = tab.getAttribute('aria-label');
+        nav.append(link);
+        return link;
+      });
+      mobile.append(nav, body);
+
+      function renderMobile(key) {
+        const section = sections.get(key);
+        const fragment = document.createDocumentFragment();
+        const lines = [...section.querySelectorAll(':scope > text')].map(t => t.textContent);
+        const add = (parent, tag, content, className) => {
+          const element = document.createElement(tag);
+          element.textContent = content;
+          if (className) element.className = className;
+          parent.append(element);
+          return element;
+        };
+        function link(parent, anchor, title) {
+          const a = add(parent, 'a', title);
+          a.href = anchor.getAttribute('href');
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        add(fragment, 'p', lines.shift(), 'prompt');
+        if (key === 'overview') {
+          add(fragment, 'h1', lines[0]);
+          add(fragment, 'p', lines[1]);
+          add(fragment, 'p', lines[2] + ': ' + lines[3]);
+          add(fragment, 'p', lines[4] + ': ' + lines[5]);
+        } else if (key === 'projects') {
+          add(fragment, 'h1', lines[0]);
+          for (const repo of section.querySelectorAll('.repo')) {
+            const row = document.createElement('article');
+            const [, meta, ...description] = [...repo.querySelectorAll('text')].map(t => t.textContent);
+            link(row, repo, repo.querySelector('title').textContent);
+            add(row, 'small', meta);
+            if (description.length) add(row, 'p', description.join(' '));
+            fragment.append(row);
+          }
+          if (!fragment.querySelector('article') && lines[2]) add(fragment, 'p', lines[2]);
+        } else if (key === 'contact') {
+          for (const anchor of section.querySelectorAll('a')) {
+            link(add(fragment, 'p', ''), anchor, anchor.textContent);
+          }
+        } else {
+          for (const line of lines) add(fragment, 'p', line);
+        }
+        body.replaceChildren(fragment);
+      }
+
+      function selectTab() {
+        const requested = location.hash.slice(1);
+        const key = sections.has(requested) ? requested : 'overview';
+        for (const [id, section] of sections) {
+          section.style.display = id === key ? '' : 'none';
+          section.setAttribute('transform', 'translate(0 ' + (bodyTop - Number(section.dataset.top)) + ')');
+        }
+        for (const tab of [...tabs, ...mobileTabs]) {
+          const active = tab.dataset.tab === key;
+          if (active) tab.setAttribute('aria-current', 'page');
+          else tab.removeAttribute('aria-current');
+          if (tab.namespaceURI === svg.namespaceURI) {
+            tab.querySelector('.tab-bg').setAttribute('fill', 'transparent');
+            tab.querySelector('.tab-indicator').setAttribute('opacity', '0');
+          }
+        }
+        const height = bodyTop + Number(sections.get(key).dataset.height);
+        svg.setAttribute('height', height);
+        svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+        renderMobile(key);
+      }
+
+      terminal.replaceChildren(svg, mobile);
+      for (const tab of [...tabs, ...mobileTabs]) {
+        tab.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+          event.preventDefault();
+          const hash = '#' + tab.dataset.tab;
+          if (location.hash !== hash) history.pushState(null, '', hash);
+          selectTab();
+        });
+      }
+      window.addEventListener('popstate', selectTab);
+      window.addEventListener('hashchange', selectTab);
+      selectTab();
+    } catch (error) {
+      console.warn('Using the static profile preview.', error);
+    }
+  </script>
+</body>
+</html>
