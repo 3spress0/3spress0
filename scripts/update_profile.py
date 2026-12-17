@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import textwrap
+import xml.etree.ElementTree as ET
 import urllib.error
 import urllib.request
 
@@ -81,9 +82,10 @@ def render_repo(repo, y):
         tags.append("archived")
     if tags:
         name += "  [" + ", ".join(tags) + "]"
+    display_name = name if len(name) <= 48 else name[:45] + "..."
     lines = wrap_description(repo.get("description"))
-    out = [f'<a href="{esc(url)}" target="_blank">',
-           text(LEFT, y, name, 27, "#4cc2ff", "600"),
+    out = [f'<a href="{esc(url)}" target="_blank"><title>{esc(name)}</title>',
+           text(LEFT, y, display_name, 27, "#4cc2ff", "600"),
            '</a>',
            text(925, y, language, 22, "#9e9e9e"),
            text(1175, y, updated, 22, "#9e9e9e")]
@@ -95,6 +97,17 @@ def render_repo(repo, y):
 
 
 def render_svg(repos):
+    repos = [repo for repo in repos if not repo.get("private", False) and (repo.get("name") or "").casefold() != USERNAME.casefold()]
+    language_counts = {}
+    for repo in repos:
+        language = repo.get("language")
+        if language:
+            language_counts[language] = language_counts.get(language, 0) + 1
+    languages = sorted(language_counts.items(), key=lambda item: (-item[1], item[0].casefold()))
+    language_summary = "  /  ".join(name for name, _ in languages[:5]) or "Not specified"
+    total_stars = sum(int(repo.get("stargazers_count") or 0) for repo in repos)
+    fork_count = sum(1 for repo in repos if repo.get("fork"))
+    archived_count = sum(1 for repo in repos if repo.get("archived"))
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="100" viewBox="0 0 1440 100" role="img" aria-labelledby="title desc">',
@@ -128,15 +141,17 @@ def render_svg(repos):
         text(LEFT, y + 220, "Focus", 22, "#9e9e9e"),
         text(LEFT + 170, y + 220, "networking  /  security research  /  systems automation", 24, "#cccccc"),
         text(LEFT, y + 252, "Languages", 22, "#9e9e9e"),
-        text(LEFT + 170, y + 252, "Python  /  Shell  /  JavaScript  /  C++", 24, "#cccccc"),
+        text(LEFT + 170, y + 252, language_summary, 24, "#cccccc"),
         text(LEFT, y + 284, "Profile", 22, "#9e9e9e"),
         text(LEFT + 170, y + 284, "Network routing, browser privacy, embedded connectivity and security tooling.", 24, "#cccccc"),
+        text(LEFT, y + 316, "GitHub", 22, "#9e9e9e"),
+        text(LEFT + 170, y + 316, f"{len(repos)} projects  /  {total_stars} stars  /  {fork_count} forks  /  {archived_count} archived", 22, "#cccccc"),
     ])
     y += 350
     out.append(section_title(y, "Projects"))
     y += 52
     out.extend([
-        text(LEFT, y, f"{len(repos)} public repositories  /  includes forks and archived projects  /  sorted by last update", 22, "#9e9e9e"),
+        text(LEFT, y, f"{len(repos)} public projects  /  includes forks and archived projects  /  sorted by last update", 22, "#9e9e9e"),
         text(LEFT, y + 38, "Repository", 19, "#777777", "600"),
         text(925, y + 38, "Language", 19, "#777777", "600"),
         text(1175, y + 38, "Updated", 19, "#777777", "600"),
@@ -200,9 +215,17 @@ def main():
         if not repos:
             raise RuntimeError("The GitHub API returned no public repositories; refusing to overwrite the profile SVG")
         svg = render_svg(repos)
-        with open(SVG_PATH, "w", encoding="utf-8", newline="\n") as file:
-            file.write(svg)
-        print(f"Updated {SVG_PATH} with {len(repos)} public repositories.")
+        ET.fromstring(svg)
+        temp_path = SVG_PATH + ".tmp"
+        try:
+            with open(temp_path, "w", encoding="utf-8", newline="\n") as file:
+                file.write(svg)
+            os.replace(temp_path, SVG_PATH)
+        finally:
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
+        project_count = sum(1 for repo in repos if (repo.get("name") or "").casefold() != USERNAME.casefold())
+        print(f"Updated {SVG_PATH} with {project_count} public projects.")
     except Exception as error:
         print(f"Profile update failed: {error}", file=sys.stderr)
         sys.exit(1)

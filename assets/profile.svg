@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2731" viewBox="0 0 1440 2731" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2645" viewBox="0 0 1440 2645" role="img" aria-labelledby="title desc">
 <title id="title">3spress0 - GitHub profile</title>
 <desc id="desc">Complete developer profile inside a Windows Terminal-style window, including overview, public projects, about, interests and contact.</desc>
 <rect width="100%" height="100%" fill="#050607"/>
@@ -37,113 +37,110 @@
 <text x="76" y="392" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Focus</text>
 <text x="246" y="392" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >networking  /  security research  /  systems automation</text>
 <text x="76" y="424" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Languages</text>
-<text x="246" y="424" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Python  /  Shell  /  JavaScript  /  C++</text>
+<text x="246" y="424" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Python  /  JavaScript  /  Batchfile  /  C  /  HTML</text>
 <text x="76" y="456" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Profile</text>
 <text x="246" y="456" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Network routing, browser privacy, embedded connectivity and security tooling.</text>
+<text x="76" y="488" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >GitHub</text>
+<text x="246" y="488" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#cccccc" >13 projects  /  2 stars  /  2 forks  /  0 archived</text>
 <text x="76" y="522" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >PROJECTS</text><line x1="76" y1="538" x2="1364" y2="538" stroke="#353535"/>
-<text x="76" y="574" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >14 public repositories  /  includes forks and archived projects  /  sorted by last update</text>
+<text x="76" y="574" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >13 public projects  /  includes forks and archived projects  /  sorted by last update</text>
 <text x="76" y="612" font-family="Cascadia Mono, Consolas, monospace" font-size="19" font-weight="600" fill="#777" >Repository</text>
 <text x="925" y="612" font-family="Cascadia Mono, Consolas, monospace" font-size="19" font-weight="600" fill="#777" >Language</text>
 <text x="1175" y="612" font-family="Cascadia Mono, Consolas, monospace" font-size="19" font-weight="600" fill="#777" >Updated</text>
 <line x1="76" y1="622" x2="1364" y2="622" stroke="#454545"/>
-<a href="https://github.com/3spress0/3spress0" target="_blank"><text x="76" y="652" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >3spress0</text></a>
-<text x="925" y="652" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >SVG</text>
-<text x="1175" y="652" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-17</text>
-<text x="94" y="688" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >GitHub profile featuring a complete Windows Terminal-style SVG profile.</text>
-<line x1="94" y1="733" x2="1364" y2="733" stroke="#252525"/>
-<a href="https://github.com/3spress0/ENRA" target="_blank"><text x="76" y="738" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >ENRA</text></a>
-<text x="925" y="738" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Shell</text>
-<text x="1175" y="738" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-16</text>
-<text x="94" y="774" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >ENRA (espress0&apos;s Network Routing Architecture) - turn a Linux PC into a Wi-Fi access</text>
-<text x="94" y="806" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >point or multi-segment router with a guided setup wizard. Built on hostapd, dnsmasq,</text>
-<text x="94" y="838" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >systemd-networkd and nftables.</text>
+<a href="https://github.com/3spress0/ENRA" target="_blank"><text x="76" y="652" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >ENRA</text></a>
+<text x="925" y="652" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Shell</text>
+<text x="1175" y="652" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-16</text>
+<text x="94" y="688" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >ENRA (espress0&apos;s Network Routing Architecture) - turn a Linux PC into a Wi-Fi access</text>
+<text x="94" y="720" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >point or multi-segment router with a guided setup wizard. Built on hostapd, dnsmasq,</text>
+<text x="94" y="752" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >systemd-networkd and nftables.</text>
+<line x1="94" y1="797" x2="1364" y2="797" stroke="#252525"/>
+<a href="https://github.com/3spress0/nus-server" target="_blank"><text x="76" y="802" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >nus-server</text></a>
+<text x="925" y="802" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
+<text x="1175" y="802" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-14</text>
+<text x="94" y="838" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >BLE Nordic UART Service (NUS) server for MicroPython Pico W and CPython</text>
 <line x1="94" y1="883" x2="1364" y2="883" stroke="#252525"/>
-<a href="https://github.com/3spress0/nus-server" target="_blank"><text x="76" y="888" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >nus-server</text></a>
+<a href="https://github.com/3spress0/espress0sExploitationFramework" target="_blank"><text x="76" y="888" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >espress0sExploitationFramework</text></a>
 <text x="925" y="888" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
 <text x="1175" y="888" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-14</text>
-<text x="94" y="924" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >BLE Nordic UART Service (NUS) server for MicroPython Pico W and CPython</text>
-<line x1="94" y1="969" x2="1364" y2="969" stroke="#252525"/>
-<a href="https://github.com/3spress0/espress0sExploitationFramework" target="_blank"><text x="76" y="974" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >espress0sExploitationFramework</text></a>
-<text x="925" y="974" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
-<text x="1175" y="974" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-14</text>
-<text x="94" y="1010" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >EEF is a native Python security framework for security research, network assessment,</text>
-<text x="94" y="1042" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >module development, and authorized penetration testing.</text>
-<line x1="94" y1="1087" x2="1364" y2="1087" stroke="#252525"/>
-<a href="https://github.com/3spress0/nus-client" target="_blank"><text x="76" y="1092" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >nus-client [fork]</text></a>
-<text x="925" y="1092" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
-<text x="1175" y="1092" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-09</text>
-<text x="94" y="1128" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >BLE Nordic UART Service (NUS) client: interactive terminal and PTY bridge so</text>
-<text x="94" y="1160" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >minicom/screen/picocom can talk to BLE devices as a serial port</text>
+<text x="94" y="924" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >EEF is a native Python security framework for security research, network assessment,</text>
+<text x="94" y="956" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >module development, and authorized penetration testing.</text>
+<line x1="94" y1="1001" x2="1364" y2="1001" stroke="#252525"/>
+<a href="https://github.com/3spress0/nus-client" target="_blank"><text x="76" y="1006" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >nus-client [fork]</text></a>
+<text x="925" y="1006" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
+<text x="1175" y="1006" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-09</text>
+<text x="94" y="1042" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >BLE Nordic UART Service (NUS) client: interactive terminal and PTY bridge so</text>
+<text x="94" y="1074" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >minicom/screen/picocom can talk to BLE devices as a serial port</text>
+<line x1="94" y1="1119" x2="1364" y2="1119" stroke="#252525"/>
+<a href="https://github.com/3spress0/Confluence-os" target="_blank"><text x="76" y="1124" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >Confluence-os</text></a>
+<text x="925" y="1124" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Unknown</text>
+<text x="1175" y="1124" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-08</text>
+<text x="94" y="1160" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
 <line x1="94" y1="1205" x2="1364" y2="1205" stroke="#252525"/>
-<a href="https://github.com/3spress0/Confluence-os" target="_blank"><text x="76" y="1210" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >Confluence-os</text></a>
-<text x="925" y="1210" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Unknown</text>
+<a href="https://github.com/3spress0/AI-integrated-terminal" target="_blank"><text x="76" y="1210" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >AI-integrated-terminal</text></a>
+<text x="925" y="1210" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
 <text x="1175" y="1210" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-08</text>
-<text x="94" y="1246" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
+<text x="94" y="1246" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >use chatgpt or any other chatbot to furfull a difficult task automatically</text>
 <line x1="94" y1="1291" x2="1364" y2="1291" stroke="#252525"/>
-<a href="https://github.com/3spress0/AI-integrated-terminal" target="_blank"><text x="76" y="1296" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >AI-integrated-terminal</text></a>
+<a href="https://github.com/3spress0/espress0s-warp-proxy" target="_blank"><text x="76" y="1296" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >espress0s-warp-proxy</text></a>
 <text x="925" y="1296" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
-<text x="1175" y="1296" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-08</text>
-<text x="94" y="1332" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >use chatgpt or any other chatbot to furfull a difficult task automatically</text>
+<text x="1175" y="1296" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-07</text>
+<text x="94" y="1332" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >An unofficial Windows launcher for Cloudflare WARP with a local HTTP/HTTPS proxy.</text>
 <line x1="94" y1="1377" x2="1364" y2="1377" stroke="#252525"/>
-<a href="https://github.com/3spress0/espress0s-warp-proxy" target="_blank"><text x="76" y="1382" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >espress0s-warp-proxy</text></a>
-<text x="925" y="1382" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Python</text>
-<text x="1175" y="1382" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-12-07</text>
-<text x="94" y="1418" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >An unofficial Windows launcher for Cloudflare WARP with a local HTTP/HTTPS proxy.</text>
+<a href="https://github.com/3spress0/espress0s_repo" target="_blank"><text x="76" y="1382" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >espress0s_repo</text></a>
+<text x="925" y="1382" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >JavaScript</text>
+<text x="1175" y="1382" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-11-30</text>
+<text x="94" y="1418" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >espress0s_repo sourcecode</text>
 <line x1="94" y1="1463" x2="1364" y2="1463" stroke="#252525"/>
-<a href="https://github.com/3spress0/espress0s_repo" target="_blank"><text x="76" y="1468" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >espress0s_repo</text></a>
-<text x="925" y="1468" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >JavaScript</text>
-<text x="1175" y="1468" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-11-30</text>
-<text x="94" y="1504" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >espress0s_repo sourcecode</text>
+<a href="https://github.com/3spress0/desk-buddy-enhanced" target="_blank"><text x="76" y="1468" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >desk-buddy-enhanced</text></a>
+<text x="925" y="1468" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >HTML</text>
+<text x="1175" y="1468" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-11-26</text>
+<text x="94" y="1504" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
 <line x1="94" y1="1549" x2="1364" y2="1549" stroke="#252525"/>
-<a href="https://github.com/3spress0/desk-buddy-enhanced" target="_blank"><text x="76" y="1554" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >desk-buddy-enhanced</text></a>
-<text x="925" y="1554" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >HTML</text>
-<text x="1175" y="1554" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-11-26</text>
+<a href="https://github.com/3spress0/TI-84-sim" target="_blank"><text x="76" y="1554" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >TI-84-sim</text></a>
+<text x="925" y="1554" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >C</text>
+<text x="1175" y="1554" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-11-06</text>
 <text x="94" y="1590" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
 <line x1="94" y1="1635" x2="1364" y2="1635" stroke="#252525"/>
-<a href="https://github.com/3spress0/TI-84-sim" target="_blank"><text x="76" y="1640" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >TI-84-sim</text></a>
-<text x="925" y="1640" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >C</text>
-<text x="1175" y="1640" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-11-06</text>
-<text x="94" y="1676" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
+<a href="https://github.com/3spress0/mindcraft" target="_blank"><text x="76" y="1640" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >mindcraft [fork]</text></a>
+<text x="925" y="1640" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >JavaScript</text>
+<text x="1175" y="1640" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-09-18</text>
+<text x="94" y="1676" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >Minecraft AI with LLMs+Mineflayer</text>
 <line x1="94" y1="1721" x2="1364" y2="1721" stroke="#252525"/>
-<a href="https://github.com/3spress0/mindcraft" target="_blank"><text x="76" y="1726" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >mindcraft [fork]</text></a>
+<a href="https://github.com/3spress0/fingerprint-damper" target="_blank"><text x="76" y="1726" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >fingerprint-damper</text></a>
 <text x="925" y="1726" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >JavaScript</text>
-<text x="1175" y="1726" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-09-18</text>
-<text x="94" y="1762" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >Minecraft AI with LLMs+Mineflayer</text>
-<line x1="94" y1="1807" x2="1364" y2="1807" stroke="#252525"/>
-<a href="https://github.com/3spress0/fingerprint-damper" target="_blank"><text x="76" y="1812" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >fingerprint-damper</text></a>
-<text x="925" y="1812" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >JavaScript</text>
-<text x="1175" y="1812" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-09-10</text>
-<text x="94" y="1848" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >Firefox extension that blunts browser fingerprinting at the JavaScript API level. Uses</text>
-<text x="94" y="1880" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >stable per-origin spoofing instead of random noise, so sites don&apos;t break. Complements</text>
-<text x="94" y="1912" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >uBlock Origin / Privacy Badger rather than duplicating them.</text>
+<text x="1175" y="1726" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2026-09-10</text>
+<text x="94" y="1762" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >Firefox extension that blunts browser fingerprinting at the JavaScript API level. Uses</text>
+<text x="94" y="1794" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >stable per-origin spoofing instead of random noise, so sites don&apos;t break. Complements</text>
+<text x="94" y="1826" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >uBlock Origin / Privacy Badger rather than duplicating them.</text>
+<line x1="94" y1="1871" x2="1364" y2="1871" stroke="#252525"/>
+<a href="https://github.com/3spress0/small-utility-program" target="_blank"><text x="76" y="1876" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >small-utility-program</text></a>
+<text x="925" y="1876" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Batchfile</text>
+<text x="1175" y="1876" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2024-11-09</text>
+<text x="94" y="1912" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
 <line x1="94" y1="1957" x2="1364" y2="1957" stroke="#252525"/>
-<a href="https://github.com/3spress0/small-utility-program" target="_blank"><text x="76" y="1962" font-family="Cascadia Mono, Consolas, monospace" font-size="27" font-weight="600" fill="#4cc2ff" >small-utility-program</text></a>
-<text x="925" y="1962" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >Batchfile</text>
-<text x="1175" y="1962" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#9e9e9e" >2024-11-09</text>
-<text x="94" y="1998" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#b0b0b0" >No description provided.</text>
-<line x1="94" y1="2043" x2="1364" y2="2043" stroke="#252525"/>
-<text x="76" y="2070" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >ABOUT</text><line x1="76" y1="2086" x2="1364" y2="2086" stroke="#353535"/>
-<text x="76" y="2125" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >I work on practical systems projects where networking, scripting and automation meet.</text>
-<text x="76" y="2165" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Recent work includes a Linux-based routing setup, a Firefox extension for fingerprinting</text>
-<text x="76" y="2205" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >resistance, tooling for security research and WARP proxying, and embedded serial</text>
-<text x="76" y="2245" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >connectivity over Bluetooth.</text>
-<text x="76" y="2303" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >INTERESTS</text><line x1="76" y1="2319" x2="1364" y2="2319" stroke="#353535"/>
-<circle cx="81" cy="2363" r="4" fill="#4cc2ff"/>
-<text x="100" y="2369" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Cybersecurity</text>
-<circle cx="501" cy="2363" r="4" fill="#4cc2ff"/>
-<text x="520" y="2369" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Networking</text>
-<circle cx="921" cy="2363" r="4" fill="#4cc2ff"/>
-<text x="940" y="2369" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Systems engineering</text>
-<circle cx="81" cy="2413" r="4" fill="#4cc2ff"/>
-<text x="100" y="2419" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Programming</text>
-<circle cx="501" cy="2413" r="4" fill="#4cc2ff"/>
-<text x="520" y="2419" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Automation</text>
-<text x="76" y="2499" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >CONTACT</text><line x1="76" y1="2515" x2="1364" y2="2515" stroke="#353535"/>
-<a href="https://github.com/3spress0" target="_blank"><text x="76" y="2559" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#9e9e9e" >GitHub</text><text x="246" y="2559" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#4cc2ff" >https://github.com/3spress0</text></a>
-<a href="https://idi-official.pages.dev/members/3spress0/" target="_blank"><text x="76" y="2595" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#9e9e9e" >Website</text><text x="246" y="2595" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#4cc2ff" >https://idi-official.pages.dev/members/3spress0/</text></a>
-<line x1="76" y1="2653" x2="1364" y2="2653" stroke="#353535"/>
-<text x="76" y="2687" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#f3f3f3" >PS C:\Users\3spress0&gt;</text>
-<rect x="333" y="2667" width="10" height="23" fill="#f3f3f3"/>
-<text x="1364" y="2687" font-family="Cascadia Mono, Consolas, monospace" font-size="18" font-weight="400" fill="#666" text-anchor="end">PROFILE DATA REFRESHED AUTOMATICALLY</text>
-<rect x="24" y="24" width="1392" height="2683" rx="13" fill="none" stroke="#444" stroke-width="2"/>
+<text x="76" y="1984" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >ABOUT</text><line x1="76" y1="2000" x2="1364" y2="2000" stroke="#353535"/>
+<text x="76" y="2039" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >I work on practical systems projects where networking, scripting and automation meet.</text>
+<text x="76" y="2079" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Recent work includes a Linux-based routing setup, a Firefox extension for fingerprinting</text>
+<text x="76" y="2119" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >resistance, tooling for security research and WARP proxying, and embedded serial</text>
+<text x="76" y="2159" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >connectivity over Bluetooth.</text>
+<text x="76" y="2217" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >INTERESTS</text><line x1="76" y1="2233" x2="1364" y2="2233" stroke="#353535"/>
+<circle cx="81" cy="2277" r="4" fill="#4cc2ff"/>
+<text x="100" y="2283" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Cybersecurity</text>
+<circle cx="501" cy="2277" r="4" fill="#4cc2ff"/>
+<text x="520" y="2283" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Networking</text>
+<circle cx="921" cy="2277" r="4" fill="#4cc2ff"/>
+<text x="940" y="2283" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Systems engineering</text>
+<circle cx="81" cy="2327" r="4" fill="#4cc2ff"/>
+<text x="100" y="2333" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Programming</text>
+<circle cx="501" cy="2327" r="4" fill="#4cc2ff"/>
+<text x="520" y="2333" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#cccccc" >Automation</text>
+<text x="76" y="2413" font-family="Cascadia Mono, Consolas, monospace" font-size="34" font-weight="700" fill="#4cc2ff" >CONTACT</text><line x1="76" y1="2429" x2="1364" y2="2429" stroke="#353535"/>
+<a href="https://github.com/3spress0" target="_blank"><text x="76" y="2473" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#9e9e9e" >GitHub</text><text x="246" y="2473" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#4cc2ff" >https://github.com/3spress0</text></a>
+<a href="https://idi-official.pages.dev/members/3spress0/" target="_blank"><text x="76" y="2509" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#9e9e9e" >Website</text><text x="246" y="2509" font-family="Cascadia Mono, Consolas, monospace" font-size="24" font-weight="400" fill="#4cc2ff" >https://idi-official.pages.dev/members/3spress0/</text></a>
+<line x1="76" y1="2567" x2="1364" y2="2567" stroke="#353535"/>
+<text x="76" y="2601" font-family="Cascadia Mono, Consolas, monospace" font-size="22" font-weight="400" fill="#f3f3f3" >PS C:\Users\3spress0&gt;</text>
+<rect x="333" y="2581" width="10" height="23" fill="#f3f3f3"/>
+<text x="1364" y="2601" font-family="Cascadia Mono, Consolas, monospace" font-size="18" font-weight="400" fill="#666" text-anchor="end">PROFILE DATA REFRESHED AUTOMATICALLY</text>
+<rect x="24" y="24" width="1392" height="2597" rx="13" fill="none" stroke="#444" stroke-width="2"/>
 </svg>

@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+import os
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import update_profile
+
+
+class ProfileGeneratorTests(unittest.TestCase):
+    def make_repo(self, name, language="Python", description="A test repository.", **extra):
+        repo = {
+            "name": name,
+            "html_url": f"https://github.com/3spress0/{name}",
+            "language": language,
+            "updated_at": "2026-12-17T08:00:00Z",
+            "description": description,
+            "stargazers_count": 2,
+            "fork": False,
+            "archived": False,
+            "private": False,
+        }
+        repo.update(extra)
+        return repo
+
+    def test_profile_repository_is_excluded(self):
+        svg = update_profile.render_svg([
+            self.make_repo("3spress0", language="SVG"),
+            self.make_repo("demo"),
+        ])
+        self.assertNotIn('href="https://github.com/3spress0/3spress0"', svg)
+        self.assertIn('href="https://github.com/3spress0/demo"', svg)
+
+    def test_all_other_public_repositories_are_kept(self):
+        svg = update_profile.render_svg([
+            self.make_repo("first"),
+            self.make_repo("second", fork=True),
+            self.make_repo("third", archived=True),
+        ])
+        self.assertIn('href="https://github.com/3spress0/first"', svg)
+        self.assertIn('href="https://github.com/3spress0/second"', svg)
+        self.assertIn('href="https://github.com/3spress0/third"', svg)
+
+    def test_language_summary_is_derived_from_repository_data(self):
+        svg = update_profile.render_svg([
+            self.make_repo("one", language="Python"),
+            self.make_repo("two", language="JavaScript"),
+            self.make_repo("three", language="JavaScript"),
+        ])
+        self.assertIn("JavaScript  /  Python", svg)
+        self.assertNotIn("C++", svg)
+
+    def test_long_names_are_truncated_but_preserved_in_title(self):
+        name = "repository-" + "x" * 60
+        svg = update_profile.render_svg([self.make_repo(name)])
+        self.assertIn(f"<title>{name}</title>", svg)
+        self.assertIn(name[:45] + "...", svg)
+
+    def test_generated_svg_is_well_formed_and_escapes_text(self):
+        svg = update_profile.render_svg([
+            self.make_repo("safe-name", description="Research on <systems> & networking.")
+        ])
+        ET.fromstring(svg)
+        self.assertIn("Research on &lt;systems&gt; &amp; networking.", svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
