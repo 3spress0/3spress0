@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1937" viewBox="0 0 1040 1937" role="img" aria-labelledby="profile-title profile-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="2055" viewBox="0 0 1040 2055" role="img" aria-labelledby="profile-title profile-desc">
 <title id="profile-title">3spress0 | Windows Terminal</title>
 <desc id="profile-desc">A terminal-style developer profile with public repositories, background, interests and links.</desc>
 <style>.interactive a:focus-visible { outline: none } .interactive .repo:hover .row-bg, .interactive .repo:focus-visible .row-bg { fill: #202633 } .interactive .tab:hover .tab-bg, .interactive .tab:focus-visible .tab-bg { fill: #333a47 } .interactive a:focus-visible rect { stroke: #8ed4ff; stroke-width: 2 } .interactive .tab[aria-current="page"] .tab-bg { fill: #161a23 } .interactive .tab[aria-current="page"] .tab-indicator { opacity: 1 } .interactive .contact:hover text, .interactive .contact:focus-visible text { text-decoration: underline }</style>
@@ -10,32 +10,32 @@
 <a class="tab" data-tab="overview" href="#overview" aria-label="Overview">
 <rect class="tab-bg" x="14" y="14" width="140" height="49" rx="7" fill="#161a23"/>
 <path class="tab-indicator" d="M27 61h114" stroke="#8ed4ff" stroke-width="2" opacity="1"/>
-<path d="M29 31l6 6-6 6m10 0h8" stroke="#8ed4ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<image aria-hidden="true" x="27" y="29" width="23" height="16" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzg0IiBoZWlnaHQ9IjI0MCIgdmlld0JveD0iMCAwIDM4NCAyNDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiPgo8bWFzayBpZD0ibWFzazAiIG1hc2stdHlwZT0iYWxwaGEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjIiIHk9IjAiIHdpZHRoPSIzODAiIGhlaWdodD0iMjQwIj4KPHJlY3Qgd2lkdGg9IjM1NS4xMTMiIGhlaWdodD0iMjQxLjczMiIgcng9IjI1IiB0cmFuc2Zvcm09Im1hdHJpeCgxIDAgLTAuMTE5NDk4IDAuOTkyODM0IDI4Ljg4NjYgMCkiIGZpbGw9IndoaXRlIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMCkiPgo8cmVjdCB3aWR0aD0iMzU1LjExMyIgaGVpZ2h0PSIyNDEuNzMyIiByeD0iMjUiIHRyYW5zZm9ybT0ibWF0cml4KDEgMCAtMC4xMTk0OTggMC45OTI4MzQgMjguODg2NiAwKSIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyKSIvPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMF9kKSI+CjxyZWN0IHdpZHRoPSI0MC4yMDkiIGhlaWdodD0iMTIwLjMwNCIgcng9IjE1IiB0cmFuc2Zvcm09Im1hdHJpeCgtMC42MzY1MTQgLTAuNjkxMTYgMC43OTc2NzkgLTAuNjkzMDE0IDc5LjI2NTIgMjAzLjc2MikiIGZpbGw9IiNFOUU5RTkiLz4KPC9nPgo8ZyBmaWx0ZXI9InVybCgjZmlsdGVyMV9kKSI+CjxyZWN0IHdpZHRoPSIzOS45NzcyIiBoZWlnaHQ9IjEyMC4zMjgiIHJ4PSIxNSIgdHJhbnNmb3JtPSJtYXRyaXgoMC43OTU4MTIgLTAuNjk1MTY4IDAuNjM0NjMgMC42OTI4NzggNjcuMTA2NyA2NC4zNDcyKSIgZmlsbD0iI0VGRUZFRiIvPgo8L2c+CjxnIGZpbHRlcj0idXJsKCNmaWx0ZXIyX2QpIj4KPHJlY3Qgd2lkdGg9IjM5LjU4NiIgaGVpZ2h0PSIxMjEuOTUyIiByeD0iMTAiIHRyYW5zZm9ybT0ibWF0cml4KDAuMTE2NTY5IC0wLjk5MjgzIDEgLTQuMjI2MTRlLTA4IDE5Mi4wOTkgMjAwLjU4MykiIGZpbGw9IiNFRkVGRUYiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxmaWx0ZXIgaWQ9ImZpbHRlcjBfZCIgeD0iLTQwLjEyMzgiIHk9IjEzLjY3OTYiIHdpZHRoPSIzMDkuMTQ5IiBoZWlnaHQ9IjI5OS4wMDEiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiLz4KPGZlT2Zmc2V0IGR5PSIxNSIvPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI1MCIvPgo8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC41IDAiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJlZmZlY3QxX2Ryb3BTaGFkb3ciLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJlZmZlY3QxX2Ryb3BTaGFkb3ciIHJlc3VsdD0ic2hhcGUiLz4KPC9maWx0ZXI+CjxmaWx0ZXIgaWQ9ImZpbHRlcjFfZCIgeD0iLTI2LjcwNTQiIHk9Ii00Mi4zNDU1IiB3aWR0aD0iMjk1LjgwMiIgaGVpZ2h0PSIyOTguOTY3IiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUNvbG9yTWF0cml4IGluPSJTb3VyY2VBbHBoYSIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDEyNyAwIi8+CjxmZU9mZnNldCBkeT0iMTUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNTAiLz4KPGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAuNzUgMCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9ImVmZmVjdDFfZHJvcFNoYWRvdyIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImVmZmVjdDFfZHJvcFNoYWRvdyIgcmVzdWx0PSJzaGFwZSIvPgo8L2ZpbHRlcj4KPGZpbHRlciBpZD0iZmlsdGVyMl9kIiB4PSI5My4xOTYxIiB5PSI3Ni4yODA4IiB3aWR0aD0iMzI0LjM3MiIgaGVpZ2h0PSIyMzkuMzAyIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiI+CjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+CjxmZUNvbG9yTWF0cml4IGluPSJTb3VyY2VBbHBoYSIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDEyNyAwIi8+CjxmZU9mZnNldCBkeT0iMTUiLz4KPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNTAiLz4KPGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDEgMCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9ImVmZmVjdDFfZHJvcFNoYWRvdyIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImVmZmVjdDFfZHJvcFNoYWRvdyIgcmVzdWx0PSJzaGFwZSIvPgo8L2ZpbHRlcj4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyIiB4MT0iMCIgeTE9IjAiIHgyPSIzMjcuNTA2IiB5Mj0iMjc0LjY1MyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMkU0NjZBIi8+CjxzdG9wIG9mZnNldD0iMC41MzEyNSIgc3RvcC1jb2xvcj0iIzFDMkM0MCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDA0MEEiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMCI+CjxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMjQwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo="/>
 <text x="57" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Overview</text>
 </a>
 <a class="tab" data-tab="projects" href="#projects" aria-label="Projects">
 <rect class="tab-bg" x="160" y="14" width="140" height="49" rx="7" fill="transparent"/>
 <path class="tab-indicator" d="M173 61h114" stroke="#8ed4ff" stroke-width="2" opacity="0"/>
-<path d="M175 31l6 6-6 6m10 0h8" stroke="#8ed4ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="203" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Projects</text>
+
+<text x="177" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Projects</text>
 </a>
 <a class="tab" data-tab="about" href="#about" aria-label="About">
 <rect class="tab-bg" x="306" y="14" width="140" height="49" rx="7" fill="transparent"/>
 <path class="tab-indicator" d="M319 61h114" stroke="#8ed4ff" stroke-width="2" opacity="0"/>
-<path d="M321 31l6 6-6 6m10 0h8" stroke="#8ed4ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="349" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">About</text>
+
+<text x="323" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">About</text>
 </a>
 <a class="tab" data-tab="interests" href="#interests" aria-label="Interests">
 <rect class="tab-bg" x="452" y="14" width="140" height="49" rx="7" fill="transparent"/>
 <path class="tab-indicator" d="M465 61h114" stroke="#8ed4ff" stroke-width="2" opacity="0"/>
-<path d="M467 31l6 6-6 6m10 0h8" stroke="#8ed4ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="495" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Interests</text>
+
+<text x="469" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Interests</text>
 </a>
 <a class="tab" data-tab="contact" href="#contact" aria-label="Contact">
 <rect class="tab-bg" x="598" y="14" width="140" height="49" rx="7" fill="transparent"/>
 <path class="tab-indicator" d="M611 61h114" stroke="#8ed4ff" stroke-width="2" opacity="0"/>
-<path d="M613 31l6 6-6 6m10 0h8" stroke="#8ed4ff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="641" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Contact</text>
+
+<text x="615" y="43" font-size="17" font-weight="600" fill="#eef3fb" font-family="Segoe UI, Arial, sans-serif">Contact</text>
 </a>
 <g aria-hidden="true" fill="none" stroke="#aab4c3" stroke-width="1.35">
 <path d="M900 33h12m34-6h11v11h-11zm43 0 11 11m0-11-11 11"/>
@@ -165,27 +165,33 @@
 </a>
 <path d="M42 1509H998" stroke="#333c4b"/>
 </g>
-<g id="about" data-top="1558" data-height="151">
+<g id="about" data-top="1558" data-height="269">
 <text x="42" y="1572" font-size="18" font-weight="600" fill="#8ed4ff" >&gt; Get-About</text>
-<text x="42" y="1606" font-size="21" font-weight="400" fill="#eef3fb" >I build tools where networking, scripting and hardware meet.</text>
-<text x="42" y="1639" font-size="20" font-weight="400" fill="#eef3fb" >Recent work: a Linux router, a WARP proxy, and Bluetooth serial tools.</text>
-<path d="M42 1686H998" stroke="#333c4b"/>
+<text x="42" y="1609" font-size="29" font-weight="700" fill="#eef3fb" >What I build</text>
+<text x="42" y="1644" font-size="20" font-weight="400" fill="#eef3fb" >I build tools for Linux networks, small devices, and Windows desktops.</text>
+<text x="42" y="1687" font-size="18" font-weight="600" fill="#8ed4ff" >ENRA</text>
+<text x="197" y="1687" font-size="18" font-weight="400" fill="#eef3fb" >Turns a Linux PC into a segmented router or Wi-Fi access point.</text>
+<text x="42" y="1721" font-size="18" font-weight="600" fill="#8ed4ff" >nus-server</text>
+<text x="197" y="1721" font-size="18" font-weight="400" fill="#eef3fb" >Nordic UART over Bluetooth LE for Pico W and desktop Python.</text>
+<text x="42" y="1755" font-size="18" font-weight="600" fill="#8ed4ff" >WARP Proxy</text>
+<text x="197" y="1755" font-size="18" font-weight="400" fill="#eef3fb" >A Windows launcher with a local proxy backed by Cloudflare WARP.</text>
+<path d="M42 1804H998" stroke="#333c4b"/>
 </g>
-<g id="interests" data-top="1709" data-height="103">
-<text x="42" y="1723" font-size="18" font-weight="600" fill="#8ed4ff" >&gt; Get-Interests</text>
-<text x="42" y="1757" font-size="20" font-weight="400" fill="#eef3fb" >Networking  /  Cybersecurity  /  Systems engineering  /  Automation</text>
-<path d="M42 1789H998" stroke="#333c4b"/>
+<g id="interests" data-top="1827" data-height="103">
+<text x="42" y="1841" font-size="18" font-weight="600" fill="#8ed4ff" >&gt; Get-Interests</text>
+<text x="42" y="1875" font-size="20" font-weight="400" fill="#eef3fb" >Networking  /  Cybersecurity  /  Systems engineering  /  Automation</text>
+<path d="M42 1907H998" stroke="#333c4b"/>
 </g>
-<g id="contact" data-top="1812" data-height="125">
-<text x="42" y="1826" font-size="18" font-weight="600" fill="#8ed4ff" >&gt; Get-Contact</text>
+<g id="contact" data-top="1930" data-height="125">
+<text x="42" y="1944" font-size="18" font-weight="600" fill="#8ed4ff" >&gt; Get-Contact</text>
 <a class="contact" href="https://github.com/3spress0" target="_blank" rel="noopener">
-<text x="42" y="1860" font-size="20" font-weight="600" fill="#8ed4ff" >GitHub</text>
+<text x="42" y="1978" font-size="20" font-weight="600" fill="#8ed4ff" >GitHub</text>
 </a>
 <a class="contact" href="https://idi-official.pages.dev/members/3spress0/" target="_blank" rel="noopener">
-<text x="183" y="1860" font-size="20" font-weight="600" fill="#8ed4ff" >International Duck portfolio</text>
+<text x="183" y="1978" font-size="20" font-weight="600" fill="#8ed4ff" >International Duck portfolio</text>
 </a>
-<text x="42" y="1909" font-size="18" font-weight="400" fill="#aab4c3" >PS &gt;</text>
-<rect x="96" y="1894" width="9" height="17" rx="1" fill="#8ed4ff"/>
+<text x="42" y="2027" font-size="18" font-weight="400" fill="#aab4c3" >PS &gt;</text>
+<rect x="96" y="2012" width="9" height="17" rx="1" fill="#8ed4ff"/>
 </g>
 </g>
 </svg>

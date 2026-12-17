@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import os
 import sys
 import unittest
@@ -67,6 +68,15 @@ class ProfileGeneratorTests(unittest.TestCase):
             self.assertEqual(tab.attrib["href"], "#" + key)
             section = next(el for el in svg.iter() if el.get("id") == key)
             self.assertGreater(int(section.get("data-height")), 0)
+
+    def test_official_icon_is_embedded_unmodified(self):
+        svg = ET.fromstring(update_profile.render_svg([]))
+        icon = svg.find(".//{http://www.w3.org/2000/svg}image")
+        self.assertIsNotNone(icon)
+        prefix, payload = icon.attrib["href"].split(",", 1)
+        self.assertEqual(prefix, "data:image/svg+xml;base64")
+        with open(update_profile.POWERSHELL_ICON_PATH, "rb") as logo:
+            self.assertEqual(base64.b64decode(payload), logo.read())
 
     def test_private_repositories_are_excluded(self):
         svg = update_profile.render_svg([self.make_repo("private-demo", private=True)])

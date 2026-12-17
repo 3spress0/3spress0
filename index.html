@@ -18,6 +18,7 @@
         border-radius: 12px; overflow: hidden; font-family: Cascadia Mono, Consolas, monospace; }
       .mobile-terminal nav { display: flex; flex-wrap: wrap; gap: .25rem; padding: .5rem; background: #242a35; }
       .mobile-terminal nav a { padding: .65rem .5rem; border-radius: 5px; font-size: .82rem; text-decoration: none; }
+      #terminal .powershell-icon { display: inline-block; vertical-align: middle; width: 18px; height: auto; margin-right: .4rem; }
       .mobile-terminal nav a[aria-current="page"] { background: #161a23; box-shadow: inset 0 -2px #8ed4ff; }
       .mobile-body { padding: 1rem; overflow-wrap: anywhere; }
       .mobile-body p { margin: .55rem 0; line-height: 1.5; }
@@ -65,7 +66,15 @@
         const link = document.createElement('a');
         link.href = '#' + tab.dataset.tab;
         link.dataset.tab = tab.dataset.tab;
-        link.textContent = tab.getAttribute('aria-label');
+        const icon = tab.querySelector('image');
+        if (icon) {
+          const image = document.createElement('img');
+          image.src = icon.getAttribute('href');
+          image.alt = '';
+          image.className = 'powershell-icon';
+          link.append(image);
+        }
+        link.append(document.createTextNode(tab.getAttribute('aria-label')));
         nav.append(link);
         return link;
       });
@@ -105,6 +114,15 @@
             fragment.append(row);
           }
           if (!fragment.querySelector('article') && lines[2]) add(fragment, 'p', lines[2]);
+        } else if (key === 'about') {
+          add(fragment, 'h1', lines[0]);
+          add(fragment, 'p', lines[1]);
+          for (let i = 2; i < lines.length; i += 2) {
+            const row = document.createElement('article');
+            add(row, 'strong', lines[i]);
+            add(row, 'p', lines[i + 1]);
+            fragment.append(row);
+          }
         } else if (key === 'contact') {
           for (const anchor of section.querySelectorAll('a')) {
             link(add(fragment, 'p', ''), anchor, anchor.textContent);

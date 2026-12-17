@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate the single-file SVG used as the 3spress0 GitHub profile."""
+import base64
 import html
 import json
 import os
@@ -12,6 +13,9 @@ import urllib.request
 USERNAME = "3spress0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SVG_PATH = os.path.join(ROOT, "assets", "profile.svg")
+# Unmodified Microsoft PowerShell artwork; see the asset directory's trademark notice.
+# https://github.com/PowerShell/PowerShell/blob/master/assets/README.md
+POWERSHELL_ICON_PATH = os.path.join(ROOT, "assets", "powershell-fluent.svg")
 API_URL = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated"
 WIDTH = 1040
 LEFT = 42
@@ -111,6 +115,8 @@ def render_svg(repos):
     languages = sorted(language_counts, key=lambda n: (-language_counts[n], n.casefold()))
     language_summary = "  /  ".join(languages[:5]) or "Not specified"
     stars = sum(int(repo.get("stargazers_count") or 0) for repo in repos)
+    with open(POWERSHELL_ICON_PATH, "rb") as icon:
+        icon_uri = "data:image/svg+xml;base64," + base64.b64encode(icon.read()).decode("ascii")
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="100" viewBox="0 0 {WIDTH} 100" role="img" aria-labelledby="profile-title profile-desc">',
@@ -126,12 +132,13 @@ def render_svg(repos):
         x = 14 + i * 146
         key = title.lower()
         fill = "#161a23" if i == 0 else "transparent"
+        tab_icon = (f'<image aria-hidden="true" x="{x + 13}" y="29" width="23" height="16" href="{icon_uri}"/>' if i == 0 else "")
         out.extend([
             f'<a class="tab" data-tab="{key}" href="#{key}" aria-label="{title}">',
             f'<rect class="tab-bg" x="{x}" y="14" width="140" height="49" rx="7" fill="{fill}"/>',
             f'<path class="tab-indicator" d="M{x + 13} 61h114" stroke="{BLUE}" stroke-width="2" opacity="{1 if i == 0 else 0}"/>',
-            f'<path d="M{x + 15} 31l6 6-6 6m10 0h8" stroke="{BLUE}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-            text(x + 43, 43, title, 17, TEXT, "600", 'font-family="Segoe UI, Arial, sans-serif"'),
+            tab_icon,
+            text(x + (43 if i == 0 else 17), 43, title, 17, TEXT, "600", 'font-family="Segoe UI, Arial, sans-serif"'),
             '</a>',
         ])
     out += [
@@ -168,13 +175,19 @@ def render_svg(repos):
         y += 38
     out.extend(group("projects", top, y - top + 18, project_parts))
     top = y + 18
-    out.extend(group("about", top, 151, [
+    out.extend(group("about", top, 269, [
         label(top + 14, "> Get-About"),
-        text(LEFT, top + 48, "I build tools where networking, scripting and hardware meet.", 21, TEXT),
-        text(LEFT, top + 81, "Recent work: a Linux router, a WARP proxy, and Bluetooth serial tools.", 20, TEXT),
-        line(top + 128),
+        text(LEFT, top + 51, "What I build", 29, TEXT, "700"),
+        text(LEFT, top + 86, "I build tools for Linux networks, small devices, and Windows desktops.", 20, TEXT),
+        text(LEFT, top + 129, "ENRA", 18, BLUE, "600"),
+        text(LEFT + 155, top + 129, "Turns a Linux PC into a segmented router or Wi-Fi access point.", 18, TEXT),
+        text(LEFT, top + 163, "nus-server", 18, BLUE, "600"),
+        text(LEFT + 155, top + 163, "Nordic UART over Bluetooth LE for Pico W and desktop Python.", 18, TEXT),
+        text(LEFT, top + 197, "WARP Proxy", 18, BLUE, "600"),
+        text(LEFT + 155, top + 197, "A Windows launcher with a local proxy backed by Cloudflare WARP.", 18, TEXT),
+        line(top + 246),
     ]))
-    top += 151
+    top += 269
     out.extend(group("interests", top, 103, [
         label(top + 14, "> Get-Interests"),
         text(LEFT, top + 48, "Networking  /  Cybersecurity  /  Systems engineering  /  Automation", 20, TEXT),
