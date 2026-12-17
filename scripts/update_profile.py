@@ -59,12 +59,12 @@ def text(x, y, value, size=19, color="#cccccc", weight="400", family="Cascadia M
 
 def section_title(y, title):
     return "\n".join([
-        text(LEFT, y, title.upper(), 23, "#4cc2ff", "700"),
+        text(LEFT, y, title.upper(), 34, "#4cc2ff", "700"),
         f'<line x1="{LEFT}" y1="{y + 16}" x2="{RIGHT}" y2="{y + 16}" stroke="#353535" stroke-width="1"/>'
     ])
 
 
-def wrap_description(value, max_chars=112):
+def wrap_description(value, max_chars=88):
     value = " ".join(str(value or "No description provided.").split())
     return textwrap.wrap(value, width=max_chars, break_long_words=True, break_on_hyphens=False) or [""]
 
@@ -83,13 +83,13 @@ def render_repo(repo, y):
         name += "  [" + ", ".join(tags) + "]"
     lines = wrap_description(repo.get("description"))
     out = [f'<a href="{esc(url)}" target="_blank">',
-           text(LEFT, y, name, 19, "#4cc2ff", "600"),
+           text(LEFT, y, name, 27, "#4cc2ff", "600"),
            '</a>',
-           text(925, y, language, 17, "#9e9e9e"),
-           text(1175, y, updated, 17, "#9e9e9e")]
+           text(925, y, language, 22, "#9e9e9e"),
+           text(1175, y, updated, 22, "#9e9e9e")]
     for index, line in enumerate(lines):
-        out.append(text(LEFT + 18, y + 27 + index * 23, line, 16, "#b0b0b0"))
-    height = 27 + len(lines) * 23 + 15
+        out.append(text(LEFT + 18, y + 36 + index * 32, line, 24, "#b0b0b0"))
+    height = 36 + len(lines) * 32 + 18
     out.append(f'<line x1="{LEFT + 18}" y1="{y + height - 5}" x2="{RIGHT}" y2="{y + height - 5}" stroke="#252525" stroke-width="1"/>')
     return "\n".join(out), height
 
@@ -109,8 +109,8 @@ def render_svg(repos):
         fill = "#0c0c0c" if index == 0 else "#1b1b1b"
         out.append(f'<rect x="{tab_x}" y="43" width="220" height="64" rx="10" fill="{fill}"/>')
         out.append(f'<path d="M {tab_x + 23} 68 l 13 -10 l -13 -10 M {tab_x + 36} 68 h 10" fill="none" stroke="#f3f3f3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-        out.append(text(tab_x + 58, 76, label, 19, "#f3f3f3", "500", "Segoe UI, Arial, sans-serif"))
-        out.append(text(tab_x + 197, 76, "x", 17, "#9e9e9e", "400", "Segoe UI, Arial, sans-serif"))
+        out.append(text(tab_x + 58, 76, label, 22, "#f3f3f3", "500", "Segoe UI, Arial, sans-serif"))
+        out.append(text(tab_x + 197, 76, "x", 20, "#9e9e9e", "400", "Segoe UI, Arial, sans-serif"))
         tab_x += 228
     out.extend([
         text(1292, 70, "-", 24, "#f3f3f3", "400", "Segoe UI, Arial, sans-serif"),
@@ -120,26 +120,26 @@ def render_svg(repos):
     ])
     y = 172
     out.extend([
-        text(LEFT, y, "PowerShell 7.7.1", 18, "#9e9e9e"),
-        text(LEFT, y + 42, r"PS C:\Users\3spress0> Get-Profile", 20, "#f3f3f3"),
-        text(LEFT, y + 105, "espress0", 34, "#f3f3f3", "700"),
-        text(LEFT, y + 145, "Networking, security research and systems automation.", 20, "#cccccc"),
-        text(LEFT, y + 185, "I build practical tools where networking, scripting and automation meet.", 18, "#b0b0b0"),
-        text(LEFT, y + 220, "Focus", 17, "#9e9e9e"),
-        text(LEFT + 170, y + 220, "networking  /  security research  /  systems automation", 18, "#cccccc"),
-        text(LEFT, y + 252, "Languages", 17, "#9e9e9e"),
+        text(LEFT, y, "PowerShell 7.7.1", 25, "#9e9e9e"),
+        text(LEFT, y + 42, r"PS C:\Users\3spress0> Get-Profile", 28, "#f3f3f3"),
+        text(LEFT, y + 105, "espress0", 45, "#f3f3f3", "700"),
+        text(LEFT, y + 145, "Networking, security research and systems automation.", 26, "#cccccc"),
+        text(LEFT, y + 185, "I build practical tools where networking, scripting and automation meet.", 24, "#b0b0b0"),
+        text(LEFT, y + 220, "Focus", 22, "#9e9e9e"),
+        text(LEFT + 170, y + 220, "networking  /  security research  /  systems automation", 24, "#cccccc"),
+        text(LEFT, y + 252, "Languages", 22, "#9e9e9e"),
         text(LEFT + 170, y + 252, "Python  /  Shell  /  JavaScript  /  C++", 18, "#cccccc"),
-        text(LEFT, y + 284, "Profile", 17, "#9e9e9e"),
-        text(LEFT + 170, y + 284, "Network routing, browser privacy, embedded connectivity and security tooling.", 18, "#cccccc"),
+        text(LEFT, y + 284, "Profile", 22, "#9e9e9e"),
+        text(LEFT + 170, y + 284, "Network routing, browser privacy, embedded connectivity and security tooling.", 24, "#cccccc"),
     ])
     y += 350
     out.append(section_title(y, "Projects"))
     y += 52
     out.extend([
-        text(LEFT, y, f"{len(repos)} public repositories  /  includes forks and archived projects  /  sorted by last update", 16, "#9e9e9e"),
-        text(LEFT, y + 38, "Repository", 15, "#777777", "600"),
-        text(925, y + 38, "Language", 15, "#777777", "600"),
-        text(1175, y + 38, "Updated", 15, "#777777", "600"),
+        text(LEFT, y, f"{len(repos)} public repositories  /  includes forks and archived projects  /  sorted by last update", 22, "#9e9e9e"),
+        text(LEFT, y + 38, "Repository", 19, "#777777", "600"),
+        text(925, y + 38, "Language", 19, "#777777", "600"),
+        text(1175, y + 38, "Updated", 19, "#777777", "600"),
         f'<line x1="{LEFT}" y1="{y + 48}" x2="{RIGHT}" y2="{y + 48}" stroke="#454545" stroke-width="1"/>'
     ])
     y += 78
@@ -158,34 +158,34 @@ def render_svg(repos):
     ]
     for line in about_lines:
         out.append(text(LEFT, y, line, 18, "#cccccc"))
-        y += 31
+        y += 40
     y += 18
     out.append(section_title(y, "Interests"))
-    y += 58
+    y += 66
     interests = ["Cybersecurity", "Networking", "Systems engineering", "Programming", "Automation"]
     for index, interest in enumerate(interests):
         x = LEFT + (index % 3) * 420
-        row_y = y + (index // 3) * 42
+        row_y = y + (index // 3) * 50
         out.append('<circle cx="%s" cy="%s" r="4" fill="#4cc2ff"/>' % (x + 5, row_y - 6))
-        out.append(text(x + 24, row_y, interest, 18, "#cccccc"))
-    y += 112
+        out.append(text(x + 24, row_y, interest, 24, "#cccccc"))
+    y += 130
     out.append(section_title(y, "Contact"))
     y += 60
     out.append(f'<a href="https://github.com/{USERNAME}" target="_blank">')
-    out.append(text(LEFT, y, "GitHub", 18, "#9e9e9e"))
+    out.append(text(LEFT, y, "GitHub", 24, "#9e9e9e"))
     out.append(text(LEFT + 170, y, "https://github.com/3spress0", 18, "#4cc2ff"))
     out.append('</a>')
     y += 36
     out.append('<a href="https://idi-official.pages.dev/members/3spress0/" target="_blank">')
-    out.append(text(LEFT, y, "Website", 18, "#9e9e9e"))
-    out.append(text(LEFT + 170, y, "https://idi-official.pages.dev/members/3spress0/", 18, "#4cc2ff"))
+    out.append(text(LEFT, y, "Website", 24, "#9e9e9e"))
+    out.append(text(LEFT + 170, y, "https://idi-official.pages.dev/members/3spress0/", 24, "#4cc2ff"))
     out.append('</a>')
     y += 58
     out.extend([
         f'<line x1="{LEFT}" y1="{y}" x2="{RIGHT}" y2="{y}" stroke="#353535" stroke-width="1"/>',
-        text(LEFT, y + 34, r"PS C:\Users\3spress0>", 18, "#f3f3f3"),
+        text(LEFT, y + 34, r"PS C:\Users\3spress0>", 22, "#f3f3f3"),
         '<rect x="333" y="%s" width="10" height="23" fill="#f3f3f3"/>' % (y + 14),
-        text(RIGHT, y + 34, "PROFILE DATA REFRESHED AUTOMATICALLY", 13, "#666666", "400", "Cascadia Mono, Consolas, monospace", 'text-anchor="end"'),
+        text(RIGHT, y + 34, "PROFILE DATA REFRESHED AUTOMATICALLY", 18, "#666666", "400", "Cascadia Mono, Consolas, monospace", 'text-anchor="end"'),
     ])
     height = y + 78
     out[1] = out[1].replace('height="100" viewBox="0 0 1440 100"', f'height="{height}" viewBox="0 0 1440 {height}"')
