@@ -5,7 +5,6 @@ import html
 import json
 import os
 import sys
-import textwrap
 import xml.etree.ElementTree as ET
 import urllib.error
 import urllib.request
@@ -83,11 +82,6 @@ def label(y, command, argument=""):
             f'<tspan fill="{MUTED}"> {esc(argument)}</tspan></text>')
 
 
-def wrap_description(value, max_chars=83):
-    value = " ".join(str(value or "").split())
-    return textwrap.wrap(value, width=max_chars, break_long_words=True, break_on_hyphens=False)
-
-
 def render_repo(repo, y):
     name = repo.get("name") or "Unnamed repository"
     url = repo.get("html_url") or f"https://github.com/{USERNAME}/{name}"
@@ -96,15 +90,15 @@ def render_repo(repo, y):
     flags = [flag for flag in ("fork", "archived") if repo.get(flag)]
     meta = "  /  ".join([language, *flags, date])
     title = name if len(name) <= 48 else name[:45] + "..."
-    lines = wrap_description(repo.get("description"))
-    height = 39 + 23 * len(lines)
+    description = " ".join((repo.get("description") or "").split())
+    height = 27
     return [
         f'<a class="repo" href="{esc(url)}" target="_blank" rel="noopener">',
         f'<title>{esc(name)}</title>',
-        f'<rect class="row-bg" x="{LEFT - 12}" y="{y - 24}" width="{RIGHT - LEFT + 24}" height="{height - 5}" rx="7" fill="transparent"/>',
+        f'<desc>{esc(description)}</desc>',
+        f'<rect class="row-bg" x="{LEFT - 12}" y="{y - 20}" width="{RIGHT - LEFT + 24}" height="{height - 2}" rx="7" fill="transparent"/>',
         text(LEFT, y, title, 19, TEXT),
         text(RIGHT, y, meta, 17, MUTED, extra='text-anchor="end"'),
-        *(text(LEFT + 23, y + 23 + i * 23, l, 18, MUTED) for i, l in enumerate(lines)),
         '</a>',
     ], height
 
@@ -151,7 +145,7 @@ def render_svg(repos):
         '</g>',
     ]
     top = 78
-    out.extend(group("overview", top, 192, [
+    out.extend(group("overview", top, 177, [
         label(top + 43, "Get-Content", r".\profile.txt"),
         text(LEFT, top + 12, "PowerShell 7.7.1", 19, TEXT, extra='data-startup="true"'),
         text(LEFT, top + 82, "Name      : espress0", 19, TEXT),
@@ -159,16 +153,16 @@ def render_svg(repos):
         text(LEFT, top + 128, f"Projects  : {len(repos)} repositories / {stars} stars", 19, TEXT),
         text(LEFT, top + 151, f"Languages : {language_summary}", 19, TEXT),
     ]))
-    top += 192
-    y = top + 83
+    top += 177
+    y = top + 65
     project_parts = [
         label(top + 12, "Get-Content", r".\projects.txt"),
-        text(LEFT, top + 48, "Name", 19, TEXT),
-        text(RIGHT, top + 48, "Language / Updated", 17, TEXT, extra='text-anchor="end"'),
-        text(LEFT, top + 69, "----", 19, TEXT),
-        text(RIGHT, top + 69, "------------------", 17, TEXT, extra='text-anchor="end"'),
+        text(LEFT, top + 36, "Name", 19, TEXT),
+        text(RIGHT, top + 36, "Language / Updated", 17, TEXT, extra='text-anchor="end"'),
+        text(LEFT, top + 56, "----", 19, TEXT),
+        text(RIGHT, top + 56, "------------------", 17, TEXT, extra='text-anchor="end"'),
     ]
-    y += 14
+    y += 13
     for repo in repos:
         block, height = render_repo(repo, y)
         project_parts.extend(block)
@@ -178,35 +172,35 @@ def render_svg(repos):
         y += 38
     out.extend(group("projects", top, y - top + 18, project_parts))
     top = y + 18
-    out.extend(group("about", top, 269, [
+    out.extend(group("about", top, 181, [
         label(top + 14, "Get-Content", r".\about.txt"),
-        text(LEFT, top + 51, "What I build", 19, TEXT),
-        text(LEFT, top + 86, "I build tools for Linux networks, small devices, and Windows desktops.", 20, TEXT),
-        text(LEFT, top + 129, "ENRA", 18, BLUE, "600"),
-        text(LEFT + 155, top + 129, "Turns a Linux PC into a segmented router or Wi-Fi access point.", 18, TEXT),
-        text(LEFT, top + 163, "nus-server", 18, BLUE, "600"),
-        text(LEFT + 155, top + 163, "Nordic UART over Bluetooth LE for Pico W and desktop Python.", 18, TEXT),
-        text(LEFT, top + 197, "WARP Proxy", 18, BLUE, "600"),
-        text(LEFT + 155, top + 197, "A Windows launcher with a local proxy backed by Cloudflare WARP.", 18, TEXT),
-        line(top + 246),
+        text(LEFT, top + 41, "What I build", 19, TEXT),
+        text(LEFT, top + 65, "I build tools for Linux networks, small devices, and Windows desktops.", 20, TEXT),
+        text(LEFT, top + 93, "ENRA", 18, BLUE, "600"),
+        text(LEFT + 155, top + 93, "Turns a Linux PC into a segmented router or Wi-Fi access point.", 18, TEXT),
+        text(LEFT, top + 117, "nus-server", 18, BLUE, "600"),
+        text(LEFT + 155, top + 117, "Nordic UART over Bluetooth LE for Pico W and desktop Python.", 18, TEXT),
+        text(LEFT, top + 141, "WARP Proxy", 18, BLUE, "600"),
+        text(LEFT + 155, top + 141, "A Windows launcher with a local proxy backed by Cloudflare WARP.", 18, TEXT),
+        line(top + 163),
     ]))
-    top += 269
-    out.extend(group("interests", top, 103, [
+    top += 181
+    out.extend(group("interests", top, 74, [
         label(top + 14, "Get-Content", r".\interests.txt"),
         text(LEFT, top + 48, "Networking  /  Cybersecurity  /  Systems engineering  /  Automation", 20, TEXT),
-        line(top + 80),
+        line(top + 58),
     ]))
-    top += 103
-    out.extend(group("contact", top, 125, [
+    top += 74
+    out.extend(group("contact", top, 103, [
         label(top + 14, "Get-Content", r".\contact.txt"),
         f'<a class="contact" href="https://github.com/{USERNAME}" target="_blank" rel="noopener">',
         text(LEFT, top + 48, "GitHub", 20, BLUE, "600"), '</a>',
         '<a class="contact" href="https://idi-official.pages.dev/members/3spress0/" target="_blank" rel="noopener">',
         text(LEFT + 141, top + 48, "International Duck portfolio", 20, BLUE, "600"), '</a>',
-        text(LEFT, top + 97, PROMPT, 19, TEXT),
-        f'<rect x="{LEFT + 241}" y="{top + 83}" width="2" height="18" fill="#FFFFFF"/>',
+        text(LEFT, top + 83, PROMPT, 19, TEXT),
+        f'<rect x="{LEFT + 241}" y="{top + 69}" width="2" height="18" fill="#FFFFFF"/>',
     ]))
-    height = top + 125
+    height = top + 103
     out[1] = out[1].replace('height="100"', f'height="{height}"').replace(f'0 0 {WIDTH} 100"', f'0 0 {WIDTH} {height}"')
     out.extend(['</g>', '</svg>'])
     return "\n".join(out) + "\n"

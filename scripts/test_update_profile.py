@@ -82,6 +82,13 @@ class ProfileGeneratorTests(unittest.TestCase):
         svg = update_profile.render_svg([self.make_repo("private-demo", private=True)])
         self.assertNotIn("private-demo", svg)
 
+    def test_repo_descriptions_do_not_increase_svg_height(self):
+        short = ET.fromstring(update_profile.render_svg([self.make_repo("demo", description="short")]))
+        long = ET.fromstring(update_profile.render_svg([self.make_repo("demo", description="very long " * 100)]))
+        self.assertEqual(short.get("height"), long.get("height"))
+        projects = next(el for el in long.iter() if el.get("id") == "projects")
+        self.assertIn("very long", "".join(projects.itertext()))
+
     def test_native_terminal_prompt_and_colors(self):
         svg = update_profile.render_svg([])
         self.assertIn("PowerShell 7.7.1", svg)

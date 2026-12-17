@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1734" viewBox="0 0 1040 1734" role="img" aria-labelledby="profile-title profile-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1060" viewBox="0 0 1040 1060" role="img" aria-labelledby="profile-title profile-desc">
 <title id="profile-title">3spress0 | Windows Terminal</title>
 <desc id="profile-desc">A terminal-style developer profile with public repositories, background, interests and links.</desc>
 <style>.interactive a:focus-visible { outline: none } .interactive .repo:hover .row-bg, .interactive .repo:focus-visible .row-bg { fill: #262626 } .interactive .tab:hover .tab-bg, .interactive .tab:focus-visible .tab-bg { fill: #333333 } .interactive a:focus-visible rect { stroke: #61D6D6; stroke-width: 2 } .interactive .tab[aria-current="page"] .tab-bg { fill: #0C0C0C } .interactive .contact:hover text, .interactive .contact:focus-visible text { text-decoration: underline }</style>
@@ -41,7 +41,7 @@
 <path d="M758 29v12m-6-6h12m20-2 5 5 5-5"/>
 <path d="M903 34h10m34-5h10v10h-10zm43 0 10 10m0-10-10 10"/>
 </g>
-<g id="overview" data-top="78" data-height="192">
+<g id="overview" data-top="78" data-height="177">
 <text x="26" y="121" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\profile.txt</tspan></text>
 <text xml:space="preserve" x="26" y="90" font-size="19" font-weight="400" fill="#CCCCCC" data-startup="true">PowerShell 7.7.1</text>
 <text xml:space="preserve" x="26" y="160" font-size="19" font-weight="400" fill="#CCCCCC" >Name      : espress0</text>
@@ -49,133 +49,131 @@
 <text xml:space="preserve" x="26" y="206" font-size="19" font-weight="400" fill="#CCCCCC" >Projects  : 13 repositories / 2 stars</text>
 <text xml:space="preserve" x="26" y="229" font-size="19" font-weight="400" fill="#CCCCCC" >Languages : Python  /  JavaScript  /  Batchfile  /  C  /  HTML</text>
 </g>
-<g id="projects" data-top="270" data-height="967">
-<text x="26" y="282" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\projects.txt</tspan></text>
-<text xml:space="preserve" x="26" y="318" font-size="19" font-weight="400" fill="#CCCCCC" >Name</text>
-<text xml:space="preserve" x="1014" y="318" font-size="17" font-weight="400" fill="#CCCCCC" text-anchor="end">Language / Updated</text>
-<text xml:space="preserve" x="26" y="339" font-size="19" font-weight="400" fill="#CCCCCC" >----</text>
-<text xml:space="preserve" x="1014" y="339" font-size="17" font-weight="400" fill="#CCCCCC" text-anchor="end">------------------</text>
+<g id="projects" data-top="255" data-height="447">
+<text x="26" y="267" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\projects.txt</tspan></text>
+<text xml:space="preserve" x="26" y="291" font-size="19" font-weight="400" fill="#CCCCCC" >Name</text>
+<text xml:space="preserve" x="1014" y="291" font-size="17" font-weight="400" fill="#CCCCCC" text-anchor="end">Language / Updated</text>
+<text xml:space="preserve" x="26" y="311" font-size="19" font-weight="400" fill="#CCCCCC" >----</text>
+<text xml:space="preserve" x="1014" y="311" font-size="17" font-weight="400" fill="#CCCCCC" text-anchor="end">------------------</text>
 <a class="repo" href="https://github.com/3spress0/ENRA" target="_blank" rel="noopener">
 <title>ENRA</title>
-<rect class="row-bg" x="14" y="343" width="1012" height="103" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="367" font-size="19" font-weight="400" fill="#CCCCCC" >ENRA</text>
-<text xml:space="preserve" x="1014" y="367" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Shell  /  2026-12-16</text>
-<text xml:space="preserve" x="49" y="390" font-size="18" font-weight="400" fill="#A6A6A6" >ENRA (espress0&#x27;s Network Routing Architecture) - turn a Linux PC into a Wi-Fi</text>
-<text xml:space="preserve" x="49" y="413" font-size="18" font-weight="400" fill="#A6A6A6" >access point or multi-segment router with a guided setup wizard. Built on hostapd,</text>
-<text xml:space="preserve" x="49" y="436" font-size="18" font-weight="400" fill="#A6A6A6" >dnsmasq, systemd-networkd and nftables.</text>
+<desc>ENRA (espress0&#x27;s Network Routing Architecture) - turn a Linux PC into a Wi-Fi access point or multi-segment router with a guided setup wizard. Built on hostapd, dnsmasq, systemd-networkd and nftables.</desc>
+<rect class="row-bg" x="14" y="313" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="333" font-size="19" font-weight="400" fill="#CCCCCC" >ENRA</text>
+<text xml:space="preserve" x="1014" y="333" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Shell  /  2026-12-16</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/nus-server" target="_blank" rel="noopener">
 <title>nus-server</title>
-<rect class="row-bg" x="14" y="451" width="1012" height="57" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="475" font-size="19" font-weight="400" fill="#CCCCCC" >nus-server</text>
-<text xml:space="preserve" x="1014" y="475" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-14</text>
-<text xml:space="preserve" x="49" y="498" font-size="18" font-weight="400" fill="#A6A6A6" >BLE Nordic UART Service (NUS) server for MicroPython Pico W and CPython</text>
+<desc>BLE Nordic UART Service (NUS) server for MicroPython Pico W and CPython</desc>
+<rect class="row-bg" x="14" y="340" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="360" font-size="19" font-weight="400" fill="#CCCCCC" >nus-server</text>
+<text xml:space="preserve" x="1014" y="360" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-14</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/espress0sExploitationFramework" target="_blank" rel="noopener">
 <title>espress0sExploitationFramework</title>
-<rect class="row-bg" x="14" y="513" width="1012" height="80" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="537" font-size="19" font-weight="400" fill="#CCCCCC" >espress0sExploitationFramework</text>
-<text xml:space="preserve" x="1014" y="537" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-14</text>
-<text xml:space="preserve" x="49" y="560" font-size="18" font-weight="400" fill="#A6A6A6" >EEF is a native Python security framework for security research, network</text>
-<text xml:space="preserve" x="49" y="583" font-size="18" font-weight="400" fill="#A6A6A6" >assessment, module development, and authorized penetration testing.</text>
+<desc>EEF is a native Python security framework for security research, network assessment, module development, and authorized penetration testing.</desc>
+<rect class="row-bg" x="14" y="367" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="387" font-size="19" font-weight="400" fill="#CCCCCC" >espress0sExploitationFramework</text>
+<text xml:space="preserve" x="1014" y="387" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-14</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/nus-client" target="_blank" rel="noopener">
 <title>nus-client</title>
-<rect class="row-bg" x="14" y="598" width="1012" height="80" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="622" font-size="19" font-weight="400" fill="#CCCCCC" >nus-client</text>
-<text xml:space="preserve" x="1014" y="622" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  fork  /  2026-12-09</text>
-<text xml:space="preserve" x="49" y="645" font-size="18" font-weight="400" fill="#A6A6A6" >BLE Nordic UART Service (NUS) client: interactive terminal and PTY bridge so</text>
-<text xml:space="preserve" x="49" y="668" font-size="18" font-weight="400" fill="#A6A6A6" >minicom/screen/picocom can talk to BLE devices as a serial port</text>
+<desc>BLE Nordic UART Service (NUS) client: interactive terminal and PTY bridge so minicom/screen/picocom can talk to BLE devices as a serial port</desc>
+<rect class="row-bg" x="14" y="394" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="414" font-size="19" font-weight="400" fill="#CCCCCC" >nus-client</text>
+<text xml:space="preserve" x="1014" y="414" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  fork  /  2026-12-09</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/Confluence-os" target="_blank" rel="noopener">
 <title>Confluence-os</title>
-<rect class="row-bg" x="14" y="683" width="1012" height="34" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="707" font-size="19" font-weight="400" fill="#CCCCCC" >Confluence-os</text>
-<text xml:space="preserve" x="1014" y="707" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Unspecified  /  2026-12-08</text>
+<desc></desc>
+<rect class="row-bg" x="14" y="421" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="441" font-size="19" font-weight="400" fill="#CCCCCC" >Confluence-os</text>
+<text xml:space="preserve" x="1014" y="441" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Unspecified  /  2026-12-08</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/AI-integrated-terminal" target="_blank" rel="noopener">
 <title>AI-integrated-terminal</title>
-<rect class="row-bg" x="14" y="722" width="1012" height="57" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="746" font-size="19" font-weight="400" fill="#CCCCCC" >AI-integrated-terminal</text>
-<text xml:space="preserve" x="1014" y="746" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-08</text>
-<text xml:space="preserve" x="49" y="769" font-size="18" font-weight="400" fill="#A6A6A6" >use chatgpt or any other chatbot to furfull a difficult task automatically</text>
+<desc>use chatgpt or any other chatbot to furfull a difficult task automatically</desc>
+<rect class="row-bg" x="14" y="448" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="468" font-size="19" font-weight="400" fill="#CCCCCC" >AI-integrated-terminal</text>
+<text xml:space="preserve" x="1014" y="468" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-08</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/espress0s-warp-proxy" target="_blank" rel="noopener">
 <title>espress0s-warp-proxy</title>
-<rect class="row-bg" x="14" y="784" width="1012" height="57" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="808" font-size="19" font-weight="400" fill="#CCCCCC" >espress0s-warp-proxy</text>
-<text xml:space="preserve" x="1014" y="808" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-07</text>
-<text xml:space="preserve" x="49" y="831" font-size="18" font-weight="400" fill="#A6A6A6" >An unofficial Windows launcher for Cloudflare WARP with a local HTTP/HTTPS proxy.</text>
+<desc>An unofficial Windows launcher for Cloudflare WARP with a local HTTP/HTTPS proxy.</desc>
+<rect class="row-bg" x="14" y="475" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="495" font-size="19" font-weight="400" fill="#CCCCCC" >espress0s-warp-proxy</text>
+<text xml:space="preserve" x="1014" y="495" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-07</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/espress0s_repo" target="_blank" rel="noopener">
 <title>espress0s_repo</title>
-<rect class="row-bg" x="14" y="846" width="1012" height="57" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="870" font-size="19" font-weight="400" fill="#CCCCCC" >espress0s_repo</text>
-<text xml:space="preserve" x="1014" y="870" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">JavaScript  /  2026-11-30</text>
-<text xml:space="preserve" x="49" y="893" font-size="18" font-weight="400" fill="#A6A6A6" >espress0s_repo sourcecode</text>
+<desc>espress0s_repo sourcecode</desc>
+<rect class="row-bg" x="14" y="502" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="522" font-size="19" font-weight="400" fill="#CCCCCC" >espress0s_repo</text>
+<text xml:space="preserve" x="1014" y="522" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">JavaScript  /  2026-11-30</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/desk-buddy-enhanced" target="_blank" rel="noopener">
 <title>desk-buddy-enhanced</title>
-<rect class="row-bg" x="14" y="908" width="1012" height="34" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="932" font-size="19" font-weight="400" fill="#CCCCCC" >desk-buddy-enhanced</text>
-<text xml:space="preserve" x="1014" y="932" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">HTML  /  2026-11-26</text>
+<desc></desc>
+<rect class="row-bg" x="14" y="529" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="549" font-size="19" font-weight="400" fill="#CCCCCC" >desk-buddy-enhanced</text>
+<text xml:space="preserve" x="1014" y="549" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">HTML  /  2026-11-26</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/TI-84-sim" target="_blank" rel="noopener">
 <title>TI-84-sim</title>
-<rect class="row-bg" x="14" y="947" width="1012" height="34" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="971" font-size="19" font-weight="400" fill="#CCCCCC" >TI-84-sim</text>
-<text xml:space="preserve" x="1014" y="971" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">C  /  2026-11-06</text>
+<desc></desc>
+<rect class="row-bg" x="14" y="556" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="576" font-size="19" font-weight="400" fill="#CCCCCC" >TI-84-sim</text>
+<text xml:space="preserve" x="1014" y="576" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">C  /  2026-11-06</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/mindcraft" target="_blank" rel="noopener">
 <title>mindcraft</title>
-<rect class="row-bg" x="14" y="986" width="1012" height="57" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="1010" font-size="19" font-weight="400" fill="#CCCCCC" >mindcraft</text>
-<text xml:space="preserve" x="1014" y="1010" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">JavaScript  /  fork  /  2026-09-18</text>
-<text xml:space="preserve" x="49" y="1033" font-size="18" font-weight="400" fill="#A6A6A6" >Minecraft AI with LLMs+Mineflayer</text>
+<desc>Minecraft AI with LLMs+Mineflayer</desc>
+<rect class="row-bg" x="14" y="583" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="603" font-size="19" font-weight="400" fill="#CCCCCC" >mindcraft</text>
+<text xml:space="preserve" x="1014" y="603" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">JavaScript  /  fork  /  2026-09-18</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/fingerprint-damper" target="_blank" rel="noopener">
 <title>fingerprint-damper</title>
-<rect class="row-bg" x="14" y="1048" width="1012" height="103" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="1072" font-size="19" font-weight="400" fill="#CCCCCC" >fingerprint-damper</text>
-<text xml:space="preserve" x="1014" y="1072" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">JavaScript  /  2026-09-10</text>
-<text xml:space="preserve" x="49" y="1095" font-size="18" font-weight="400" fill="#A6A6A6" >Firefox extension that blunts browser fingerprinting at the JavaScript API level.</text>
-<text xml:space="preserve" x="49" y="1118" font-size="18" font-weight="400" fill="#A6A6A6" >Uses stable per-origin spoofing instead of random noise, so sites don&#x27;t break.</text>
-<text xml:space="preserve" x="49" y="1141" font-size="18" font-weight="400" fill="#A6A6A6" >Complements uBlock Origin / Privacy Badger rather than duplicating them.</text>
+<desc>Firefox extension that blunts browser fingerprinting at the JavaScript API level. Uses stable per-origin spoofing instead of random noise, so sites don&#x27;t break. Complements uBlock Origin / Privacy Badger rather than duplicating them.</desc>
+<rect class="row-bg" x="14" y="610" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="630" font-size="19" font-weight="400" fill="#CCCCCC" >fingerprint-damper</text>
+<text xml:space="preserve" x="1014" y="630" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">JavaScript  /  2026-09-10</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/small-utility-program" target="_blank" rel="noopener">
 <title>small-utility-program</title>
-<rect class="row-bg" x="14" y="1156" width="1012" height="34" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="1180" font-size="19" font-weight="400" fill="#CCCCCC" >small-utility-program</text>
-<text xml:space="preserve" x="1014" y="1180" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Batchfile  /  2024-11-09</text>
+<desc></desc>
+<rect class="row-bg" x="14" y="637" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="657" font-size="19" font-weight="400" fill="#CCCCCC" >small-utility-program</text>
+<text xml:space="preserve" x="1014" y="657" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Batchfile  /  2024-11-09</text>
 </a>
 </g>
-<g id="about" data-top="1237" data-height="269">
-<text x="26" y="1251" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\about.txt</tspan></text>
-<text xml:space="preserve" x="26" y="1288" font-size="19" font-weight="400" fill="#CCCCCC" >What I build</text>
-<text xml:space="preserve" x="26" y="1323" font-size="20" font-weight="400" fill="#CCCCCC" >I build tools for Linux networks, small devices, and Windows desktops.</text>
-<text xml:space="preserve" x="26" y="1366" font-size="18" font-weight="600" fill="#61D6D6" >ENRA</text>
-<text xml:space="preserve" x="181" y="1366" font-size="18" font-weight="400" fill="#CCCCCC" >Turns a Linux PC into a segmented router or Wi-Fi access point.</text>
-<text xml:space="preserve" x="26" y="1400" font-size="18" font-weight="600" fill="#61D6D6" >nus-server</text>
-<text xml:space="preserve" x="181" y="1400" font-size="18" font-weight="400" fill="#CCCCCC" >Nordic UART over Bluetooth LE for Pico W and desktop Python.</text>
-<text xml:space="preserve" x="26" y="1434" font-size="18" font-weight="600" fill="#61D6D6" >WARP Proxy</text>
-<text xml:space="preserve" x="181" y="1434" font-size="18" font-weight="400" fill="#CCCCCC" >A Windows launcher with a local proxy backed by Cloudflare WARP.</text>
-<path d="M26 1483H1014" stroke="#313131"/>
+<g id="about" data-top="702" data-height="181">
+<text x="26" y="716" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\about.txt</tspan></text>
+<text xml:space="preserve" x="26" y="743" font-size="19" font-weight="400" fill="#CCCCCC" >What I build</text>
+<text xml:space="preserve" x="26" y="767" font-size="20" font-weight="400" fill="#CCCCCC" >I build tools for Linux networks, small devices, and Windows desktops.</text>
+<text xml:space="preserve" x="26" y="795" font-size="18" font-weight="600" fill="#61D6D6" >ENRA</text>
+<text xml:space="preserve" x="181" y="795" font-size="18" font-weight="400" fill="#CCCCCC" >Turns a Linux PC into a segmented router or Wi-Fi access point.</text>
+<text xml:space="preserve" x="26" y="819" font-size="18" font-weight="600" fill="#61D6D6" >nus-server</text>
+<text xml:space="preserve" x="181" y="819" font-size="18" font-weight="400" fill="#CCCCCC" >Nordic UART over Bluetooth LE for Pico W and desktop Python.</text>
+<text xml:space="preserve" x="26" y="843" font-size="18" font-weight="600" fill="#61D6D6" >WARP Proxy</text>
+<text xml:space="preserve" x="181" y="843" font-size="18" font-weight="400" fill="#CCCCCC" >A Windows launcher with a local proxy backed by Cloudflare WARP.</text>
+<path d="M26 865H1014" stroke="#313131"/>
 </g>
-<g id="interests" data-top="1506" data-height="103">
-<text x="26" y="1520" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\interests.txt</tspan></text>
-<text xml:space="preserve" x="26" y="1554" font-size="20" font-weight="400" fill="#CCCCCC" >Networking  /  Cybersecurity  /  Systems engineering  /  Automation</text>
-<path d="M26 1586H1014" stroke="#313131"/>
+<g id="interests" data-top="883" data-height="74">
+<text x="26" y="897" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\interests.txt</tspan></text>
+<text xml:space="preserve" x="26" y="931" font-size="20" font-weight="400" fill="#CCCCCC" >Networking  /  Cybersecurity  /  Systems engineering  /  Automation</text>
+<path d="M26 941H1014" stroke="#313131"/>
 </g>
-<g id="contact" data-top="1609" data-height="125">
-<text x="26" y="1623" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\contact.txt</tspan></text>
+<g id="contact" data-top="957" data-height="103">
+<text x="26" y="971" font-size="19" fill="#CCCCCC" xml:space="preserve">PS C:\Users\3spress0&gt; <tspan fill="#F9F1A5">Get-Content</tspan><tspan fill="#A6A6A6"> .\contact.txt</tspan></text>
 <a class="contact" href="https://github.com/3spress0" target="_blank" rel="noopener">
-<text xml:space="preserve" x="26" y="1657" font-size="20" font-weight="600" fill="#61D6D6" >GitHub</text>
+<text xml:space="preserve" x="26" y="1005" font-size="20" font-weight="600" fill="#61D6D6" >GitHub</text>
 </a>
 <a class="contact" href="https://idi-official.pages.dev/members/3spress0/" target="_blank" rel="noopener">
-<text xml:space="preserve" x="167" y="1657" font-size="20" font-weight="600" fill="#61D6D6" >International Duck portfolio</text>
+<text xml:space="preserve" x="167" y="1005" font-size="20" font-weight="600" fill="#61D6D6" >International Duck portfolio</text>
 </a>
-<text xml:space="preserve" x="26" y="1706" font-size="19" font-weight="400" fill="#CCCCCC" >PS C:\Users\3spress0&gt;</text>
-<rect x="267" y="1692" width="2" height="18" fill="#FFFFFF"/>
+<text xml:space="preserve" x="26" y="1040" font-size="19" font-weight="400" fill="#CCCCCC" >PS C:\Users\3spress0&gt;</text>
+<rect x="267" y="1026" width="2" height="18" fill="#FFFFFF"/>
 </g>
 </g>
 </svg>

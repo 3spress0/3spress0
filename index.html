@@ -111,10 +111,11 @@
           add(fragment, 'p', 'Public repositories');
           for (const repo of section.querySelectorAll('.repo')) {
             const row = document.createElement('article');
-            const [, meta, ...description] = [...repo.querySelectorAll('text')].map(t => t.textContent);
+            const [, meta] = [...repo.querySelectorAll('text')].map(t => t.textContent);
+            const description = repo.querySelector('desc')?.textContent;
             link(row, repo, repo.querySelector('title').textContent);
             add(row, 'small', meta);
-            if (description.length) add(row, 'p', description.join(' '));
+            if (description) add(row, 'p', description);
             fragment.append(row);
           }
           if (!fragment.querySelector('article') && lines[4]) add(fragment, 'p', lines[4]);
