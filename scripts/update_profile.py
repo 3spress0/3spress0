@@ -128,7 +128,7 @@ def render_svg(repos):
         text(LEFT, y + 220, "Focus", 22, "#9e9e9e"),
         text(LEFT + 170, y + 220, "networking  /  security research  /  systems automation", 24, "#cccccc"),
         text(LEFT, y + 252, "Languages", 22, "#9e9e9e"),
-        text(LEFT + 170, y + 252, "Python  /  Shell  /  JavaScript  /  C++", 18, "#cccccc"),
+        text(LEFT + 170, y + 252, "Python  /  Shell  /  JavaScript  /  C++", 24, "#cccccc"),
         text(LEFT, y + 284, "Profile", 22, "#9e9e9e"),
         text(LEFT + 170, y + 284, "Network routing, browser privacy, embedded connectivity and security tooling.", 24, "#cccccc"),
     ])
@@ -157,7 +157,7 @@ def render_svg(repos):
         "connectivity over Bluetooth.",
     ]
     for line in about_lines:
-        out.append(text(LEFT, y, line, 18, "#cccccc"))
+        out.append(text(LEFT, y, line, 24, "#cccccc"))
         y += 40
     y += 18
     out.append(section_title(y, "Interests"))
@@ -173,7 +173,7 @@ def render_svg(repos):
     y += 60
     out.append(f'<a href="https://github.com/{USERNAME}" target="_blank">')
     out.append(text(LEFT, y, "GitHub", 24, "#9e9e9e"))
-    out.append(text(LEFT + 170, y, "https://github.com/3spress0", 18, "#4cc2ff"))
+    out.append(text(LEFT + 170, y, "https://github.com/3spress0", 24, "#4cc2ff"))
     out.append('</a>')
     y += 36
     out.append('<a href="https://idi-official.pages.dev/members/3spress0/" target="_blank">')
