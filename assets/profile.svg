@@ -55,19 +55,19 @@
 <text xml:space="preserve" x="1014" y="291" font-size="17" font-weight="400" fill="#CCCCCC" text-anchor="end">Language / Updated</text>
 <text xml:space="preserve" x="26" y="311" font-size="19" font-weight="400" fill="#CCCCCC" >----</text>
 <text xml:space="preserve" x="1014" y="311" font-size="17" font-weight="400" fill="#CCCCCC" text-anchor="end">------------------</text>
-<a class="repo" href="https://github.com/3spress0/nus-client" target="_blank" rel="noopener">
-<title>nus-client</title>
-<desc>BLE Nordic UART Service (NUS) client: interactive terminal and PTY bridge so minicom/screen/picocom can talk to BLE devices as a serial port</desc>
-<rect class="row-bg" x="14" y="313" width="1012" height="25" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="333" font-size="19" font-weight="400" fill="#CCCCCC" >nus-client</text>
-<text xml:space="preserve" x="1014" y="333" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  fork  /  2026-12-20</text>
-</a>
 <a class="repo" href="https://github.com/3spress0/nus-server" target="_blank" rel="noopener">
 <title>nus-server</title>
 <desc>BLE Nordic UART Service (NUS) server for MicroPython Pico W and CPython</desc>
+<rect class="row-bg" x="14" y="313" width="1012" height="25" rx="7" fill="transparent"/>
+<text xml:space="preserve" x="26" y="333" font-size="19" font-weight="400" fill="#CCCCCC" >nus-server</text>
+<text xml:space="preserve" x="1014" y="333" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-21</text>
+</a>
+<a class="repo" href="https://github.com/3spress0/nus-client" target="_blank" rel="noopener">
+<title>nus-client</title>
+<desc>BLE Nordic UART Service (NUS) client: interactive terminal and PTY bridge so minicom/screen/picocom can talk to BLE devices as a serial port</desc>
 <rect class="row-bg" x="14" y="340" width="1012" height="25" rx="7" fill="transparent"/>
-<text xml:space="preserve" x="26" y="360" font-size="19" font-weight="400" fill="#CCCCCC" >nus-server</text>
-<text xml:space="preserve" x="1014" y="360" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  2026-12-19</text>
+<text xml:space="preserve" x="26" y="360" font-size="19" font-weight="400" fill="#CCCCCC" >nus-client</text>
+<text xml:space="preserve" x="1014" y="360" font-size="17" font-weight="400" fill="#A6A6A6" text-anchor="end">Python  /  fork  /  2026-12-20</text>
 </a>
 <a class="repo" href="https://github.com/3spress0/Bonk.io-script" target="_blank" rel="noopener">
 <title>Bonk.io-script</title>
